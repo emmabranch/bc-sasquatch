@@ -39,3 +39,25 @@ Decisions made during the analysis, with reasons, for the Methods page.
   | elev | Elevation | 2.72 |
 
 - Land cover to be added later, then rescreened.
+
+## Black bear occurrences (step 6, 2026-12-03)
+
+- GBIF download 10.15468/dl.8b6be6 (13,033 records in the study box;
+  taxon key 7F2KC, Catalogue of Life Extended Release, rgbif 3.9.0).
+- Filters at GBIF: has coordinates, no geospatial issues, present,
+  1970 or later; human observation, preserved specimen, machine
+  observation, or occurrence.
+- Local cleaning: same regions and 5 km snap as Sasquatch; uncertainty
+  10 km or less or not given; coordinates to 2+ decimal places.
+- Thinned set: 2,614 cells (BC 1,688, WA 519, OR 407); 2,591 human
+  observations and 23 preserved specimens.
+- Licences in thinned set: CC BY-NC 2,156, CC BY 244, CC0 214.
+  Only derived model outputs (maps, statistics) will be published, not
+  the records. Whether a portfolio site linked to a business counts as
+  non-commercial use under CC BY-NC is (verify); a CC0 and CC BY only
+  sensitivity check is possible if needed (458 cells).
+- Note for the bias analysis: in BC, bear cells outnumber Sasquatch
+  cells about 30 to 1 (1,688 vs 56), but in WA the counts are similar
+  (519 vs 396) and in OR closer still (407 vs 165). The two datasets
+  have different observer processes (iNaturalist users vs BFRO
+  witnesses), which matters for the niche overlap comparison.
