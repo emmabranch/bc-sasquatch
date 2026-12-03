@@ -26,8 +26,9 @@ marked (verify).
 | Washington | 736 | 10-2026 |
 | Oregon | 262 | 11-2025 |
 
-- The BC page (show_county_reports.asp?state=ca-bc) links 125 reports,
-  not 138. Reason for the gap unknown (verify in step 2).
+- The BC page (show_county_reports.asp?state=ca-bc) links 125 reports
+  (Classes A, B, and C), not the 138 in the index. Reason for the gap
+  unknown (verify; possibly reports withheld at witness request).
 - BC is listed at province level, not by county.
 - Each report page has structured fields: report number, class, year,
   season, month, date, province, nearest town, nearest road, and location
@@ -35,7 +36,20 @@ marked (verify).
 - Coordinates, where present, appear in an "Investigator note" inside the
   location details as "Longitude/Latitude coordinates: lat, lon" (despite
   the label, the order in the example checked was latitude, longitude).
-  Share of BC reports with coordinates: unknown until step 2 (verify).
+  Coordinates also appear in degrees-minutes-seconds format.
+
+**Collection results (R/01_collect_bfro_bc.R, run 2026-12-03)**
+
+- 125 of 125 linked reports collected; no failures after fixing page
+  encoding (pages are iso-8859-1 / windows-1252, not UTF-8).
+- Class: A 52, B 69, C 4.
+- Usable coordinates: 5 of 125 (4%); 1 more mentions coordinates in a
+  format not parsed. 112 of 125 have a nearest town.
+- Report years: 112 from 1970 onward, 86 from 1990 onward; peak in the
+  2000s (54). Earliest items include 1920s to 1930s newspaper accounts.
+- Season: summer 55, fall 30, spring 19, winter 19, unknown 2.
+- Implication: BC reports cannot support point-level model training on
+  their own. Options are set out for step 3.
 
 **Privacy**
 
