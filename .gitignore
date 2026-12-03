@@ -1,0 +1,20 @@
+# RStudio
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Raw and interim data stay local and are never pushed.
+# data-raw holds point-level BFRO extracts, whose coordinates can fall on
+# private property; only generalised (gridded) outputs go in data/.
+data-raw/
+data-interim/
+
+# Quarto build files
+/.quarto/
+*_files/
+**/*.quarto_ipynb
+
+# System
+.DS_Store
+~$*
