@@ -61,3 +61,23 @@ Decisions made during the analysis, with reasons, for the Methods page.
   (519 vs 396) and in OR closer still (407 vs 165). The two datasets
   have different observer processes (iNaturalist users vs BFRO
   witnesses), which matters for the niche overlap comparison.
+
+## Baseline Sasquatch model (step 7, 2026-12-03)
+
+- 615 presences used (2 dropped for missing environmental data at the
+  coast); 10,000 uniform random background cells; maxnet via ENMeval
+  2.0.6; spatial block cross-validation (4 blocks, lat_lon).
+- Blocks by region: blocks 1 and 2 are OR and southern WA; all 56 BC
+  presences fall in blocks 3 and 4 with northern WA. No block tests
+  transfer into BC alone (covered by the WA+OR-only sensitivity model).
+- Selected (lowest or.10p.avg, then highest auc.val.avg): LQ, rm 0.5.
+  Training AUC 0.885; validation AUC 0.877 (SD 0.081); AUC difference
+  0.077; 10th-percentile omission 0.139; MTP omission 0.002; 11
+  coefficients. Lowest AICc: H, rm 0.5 (validation AUC 0.881, OR10 0.150).
+- CBI not calculated (ecospat not installed); install before the
+  bias-corrected model and refit both.
+- BC predictions (cloglog): median 0.022; 5% of BC cells >= 0.5.
+  Mean suitability falls with latitude: 0.39 at 48-50 N, 0.004 at
+  58-60 N. Highest values: southern Vancouver Island, the Lower
+  Mainland and Fraser Valley, the Sunshine Coast, and a few coastal
+  valleys in the northwest.
