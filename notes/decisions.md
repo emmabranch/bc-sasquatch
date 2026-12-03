@@ -1,0 +1,41 @@
+# Analysis decisions log
+
+Decisions made during the analysis, with reasons, for the Methods page.
+
+## Occurrence data (steps 2 to 4, 2026-12-03)
+
+- Locations come from BFRO's KMZ file, not report pages (5 of 125 BC
+  report pages carry coordinates; the KMZ has points for 89).
+- Training region: BC, WA, and OR together; predictions made across BC.
+- Inclusion: Class A or B; report year 1970 or later (WorldClim 2.1
+  baseline is 1970-2000); uncertainty box 10 km or less, or none.
+- Thinning: one report per 5 arc-minute cell (Class A preferred, then
+  smaller uncertainty, then lowest report number).
+- Main set: 617 reports (BC 56, WA 396, OR 165).
+- Sensitivity analyses planned:
+  - Class A only
+  - BC uncertainty up to 20 km (BC 77, WA 396, OR 165)
+  - Train on WA and OR only, then evaluate against BC locations
+    (replaces the BC-only model, which is not feasible with 56 BC reports)
+
+## Environmental predictors (step 5, 2026-12-03)
+
+- Source: WorldClim 2.1 bioclim and elevation, 5 arc-minutes.
+- Screening across 27,501 study-area cells: 47 of 190 pairs had
+  |r| > 0.7. Stepwise VIF (threshold 10) retained 9 variables, but two
+  retained pairs still had |r| > 0.7 (bio3-bio9 0.74, bio2-bio18 -0.74)
+  and the set included bio8 and bio9, which are prone to spatial
+  artefacts from abrupt switches in which quarter is wettest or driest.
+- Chosen set (hand-picked for ecological interpretability, all pairwise
+  |r| <= 0.61, all VIF < 10):
+
+  | Variable | Meaning | VIF |
+  |---|---|---|
+  | bio10 | Mean temperature of warmest quarter | 4.54 |
+  | bio6 | Min temperature of coldest month | 6.07 |
+  | bio12 | Annual precipitation | 8.63 |
+  | bio18 | Precipitation of warmest quarter | 4.60 |
+  | bio15 | Precipitation seasonality | 1.77 |
+  | elev | Elevation | 2.72 |
+
+- Land cover to be added later, then rescreened.
