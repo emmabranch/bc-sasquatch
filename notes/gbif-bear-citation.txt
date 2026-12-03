@@ -1,0 +1,6 @@
+GBIF download key: 0000880-261203113834103
+DOI: 10.15468/dl.8b6be6
+Records: 13033
+Created: 2026-12-03T22:21:19.556+00:00
+
+GBIF.org (03 December 2026) GBIF Occurrence Download https://doi.org/10.15468/dl.8b6be6
