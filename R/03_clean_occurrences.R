@@ -30,6 +30,7 @@
 #   occurrences_clean.csv          all included reports, unthinned
 #   occurrences_main_thinned.csv   one report per 5' cell (main model input)
 #   occurrences_flow.csv           exclusion counts by region
+#   occurrences_sens_bc20km_thinned.csv   sensitivity set: BC boxes <= 20 km
 #
 # Packages: install once with
 #   install.packages(c("sf", "xml2", "dplyr", "stringr", "readr", "tidyr",
@@ -202,6 +203,22 @@ thin_cells <- function(data) {
 }
 thinned <- thin_cells(clean)
 
+# ---- 4b. Sensitivity set: looser BC precision -------------------------------
+# BC locations are less precise than US ones, so the 10 km rule removes
+# 30 of 86 eligible BC reports. This set allows BC boxes up to 20 km
+# (WA and OR unchanged) to test whether that choice changes the BC map.
+max_box_km_bc_sens <- 20
+
+sens_bc20 <- s2 |>
+  filter(box_status != "ok" |
+           box_km <= ifelse(region == "BC", max_box_km_bc_sens, max_box_km)) |>
+  mutate(
+    cell_col = floor((lon + 180) * cells_per_deg),
+    cell_row = floor((90 - lat) * cells_per_deg),
+    cell_id  = paste(cell_row, cell_col, sep = "_")
+  ) |>
+  thin_cells()
+
 flow <- bind_rows(
   flow_step(s0, "1. In BC, WA, or OR (KMZ point)"),
   flow_step(s1, "2. Class A or B"),
@@ -218,6 +235,7 @@ flow <- bind_rows(
 write_csv(clean,   file.path(out_dir, "occurrences_clean.csv"))
 write_csv(thinned, file.path(out_dir, "occurrences_main_thinned.csv"))
 write_csv(flow,    file.path(out_dir, "occurrences_flow.csv"))
+write_csv(sens_bc20, file.path(out_dir, "occurrences_sens_bc20km_thinned.csv"))
 
 message("\nInclusion flow:")
 print(flow, width = Inf)
@@ -225,3 +243,5 @@ message("\nMain analysis set by region and class:")
 print(count(thinned, region, class) |> pivot_wider(names_from = class, values_from = n, values_fill = 0))
 message("\nUncertainty box status in main set:")
 print(count(thinned, box_status))
+message("\nSensitivity set (BC boxes up to ", max_box_km_bc_sens, " km), thinned:")
+print(count(sens_bc20, region))
