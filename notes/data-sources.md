@@ -59,12 +59,38 @@ marked (verify).
   Published maps and files use generalised locations only (e.g. 10 km grid
   cells; resolution to be decided).
 
-## 2. timothyrenner/bfro_sightings_data
+## 2. timothyrenner/bfro_sightings_data (checked 2026-12-03)
 
-- MIT licence (code). Scraper, weather enrichment, and dbt pipeline.
-- Geocoded output said to be US-only (verify against the repo code).
-- Its README does not discuss BFRO permissions.
-- Use: reference for WA and OR, or reuse of its parsing logic with credit.
+- MIT licence (code, Copyright 2017 Timothy Renner).
+- Coordinates do NOT come from report pages. The pipeline downloads BFRO's
+  own Google Earth file of all geocoded reports,
+  http://www.bfro.net/app/AllReportsKMZ.aspx (AllBFROReports.kmz, about
+  551 KB, regenerated 2026-12-03), and reads latitude and longitude from
+  each placemark. It joins these to scraped reports by report number.
+- Its scraper obeys robots.txt with a 0.25 s delay (ours is 5 to 10 s).
+- KMZ contents (R/02_download_bfro_kmz.R, downloaded 2026-12-03):
+  - 4,499 report points (Classes A, B, C) with report number, class,
+    date, and short title. No witness names.
+  - 2,821 "Location Boundaries" boxes, one per report where given, which
+    describe positional uncertainty. Longest side: median 1.9 km,
+    75th percentile 7.3 km, 90th percentile 18 km.
+  - BC: 89 of 125 reports have a point (A 33, B 56); 88 inside BC;
+    81 are Class A or B and from 1970 onward. 82 have a box (median
+    7.3 km, maximum 120 km).
+  - Agreement with report-page coordinates: 4 of 5 identical (within
+    0.04 km); 1 differs by 16 km (report 35539) (verify which is right).
+  - Approximate counts by bounding box: WA 619, OR 159 (index lists
+    736 and 262; state boundaries to be applied properly in step 4).
+  - Only 5 locations are shared by 3 or more reports, so there is little
+    sign of county-centroid placement.
+
+## 2b. BC Geographical Names (fallback for BC towns)
+
+- Official BC place-name database with a public REST API (no key needed).
+- Licence: Open Government Licence - British Columbia; API use under the
+  BC API Terms of Use. Attribution: "Contains information licensed under
+  the Open Government Licence - British Columbia." (verify that the BCGNWS
+  catalogue record specifies OGL-BC)
 
 ## 3. Black bear occurrences (to check in a later step)
 
@@ -73,7 +99,11 @@ marked (verify).
 
 ## 4. Environmental layers (to check in a later step)
 
-- WorldClim 2.1 bioclim (verify licence)
+- WorldClim 2.1 bioclim: 1970-2000 averages; resolutions 30 s, 2.5 min,
+  5 min, 10 min. Website states no licence, only a copyright notice
+  (verify licence before redistributing any layer; using it in analysis
+  with citation is standard). Cite Fick and Hijmans (2017), International
+  Journal of Climatology 37(12): 4302-4315.
 - Elevation: CDED or MRDEM (verify; Open Government Licence - Canada)
 - Land cover (verify source)
 - BC Digital Road Atlas (verify licence; Open Government Licence - BC)
