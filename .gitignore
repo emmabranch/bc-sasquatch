@@ -18,3 +18,4 @@ data-interim/
 # System
 .DS_Store
 ~$*
+_to_delete/
