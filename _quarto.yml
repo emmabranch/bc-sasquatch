@@ -13,6 +13,7 @@ project:
     - figures/*.png
     - images/motif.svg
     - data/*.csv
+    - data/map/*.json
 
 website:
   title: "Where would Sasquatch live?"
