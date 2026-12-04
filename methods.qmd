@@ -3,4 +3,142 @@ title: "Methods"
 subtitle: "Data, model, validation, and limitations"
 ---
 
-In progress.
+## Overview
+
+This project fits species distribution models to Sasquatch reports using the same methods and standards applied to real species. The aims are to estimate relative habitat suitability across British Columbia, to quantify how much the result depends on sampling effort and reporting, and to compare the Sasquatch niche with that of the American black bear (*Ursus americanus*), following Lozier, Aniello, and Hickerson (2009). All analysis was done in R; the code is on [GitHub](https://github.com/emmabranch/bc-sasquatch) as numbered scripts (`R/01` to `R/16`).
+
+## Study area and resolution
+
+The study area is British Columbia, Washington, and Oregon (Natural Earth boundaries). Washington and Oregon are included because British Columbia alone has too few reports to fit a model. All data are on the WorldClim 5 arc-minute grid (about 6 km east to west and 9 km north to south in BC): 27,501 grid cells, of which 20,157 are in BC.
+
+## Sasquatch reports
+
+**Source.** Reports come from the Bigfoot Field Researchers Organization (BFRO) geographic database. The BC report pages were collected with a 5 to 10 second pause between requests, keeping only report number, class, date fields, and nearest town. Coordinates appear on only 5 of the 125 BC report pages, so locations were taken from BFRO's Google Earth file of geocoded reports, which gives a point for 89 of them and, for many reports, a box describing positional uncertainty. Witness names, report text, and free-text location details were not stored.
+
+**Inclusion criteria and thinning.**
+
+| Step | BC | WA | OR | Total |
+|---|---|---|---|---|
+| Point in BC, Washington, or Oregon | 91 | 573 | 197 | 861 |
+| Class A or B | 91 | 570 | 197 | 858 |
+| Report year 1970 or later | 86 | 550 | 193 | 829 |
+| Uncertainty box 10 km or less, or none given | 56 | 530 | 180 | 766 |
+| One report per 5' cell | 56 | 396 | 165 | 617 |
+
+Class C reports (second-hand or untraceable) were excluded. The 1970 start matches the WorldClim 2.1 climate baseline (1970 to 2000). The 10 km limit is about the size of one grid cell. Points within 5 km of a region but outside its generalized coastline (mostly small islands) were assigned to the nearest region. Thinning to one report per cell reduces spatial autocorrelation and the influence of repeated reports from one place; within a cell, Class A was preferred, then the smallest uncertainty box. Two reports fell in cells with no climate data, leaving 615 presences for modelling.
+
+**Privacy.** Report coordinates can fall on private property. They are kept out of the repository and the site; published files give counts on a coarse grid only.
+
+## Black bear records
+
+Records were downloaded from GBIF (GBIF.org 2026a): *Ursus americanus*, with coordinates, no geospatial issues flagged, present, 1970 or later, and human observation, preserved specimen, machine observation, or unspecified basis of record (excluding fossils and captive animals). After the same regional assignment, an uncertainty limit of 10 km, removal of coordinates given to one decimal place or fewer, and thinning to one record per cell, 2,614 records remained (BC 1,688, Washington 519, Oregon 407), of which 2,609 had climate data. Most are research-grade iNaturalist observations.
+
+## Sampling effort: target-group background
+
+Presence-only models compare occurrence locations with background points that represent the available environment. If occurrences are concentrated where people go, a uniform background confounds sampling effort with habitat. A target-group background (Phillips et al. 2009) instead draws background points from records of other species collected in a similar way, so that background and presences share the same sampling bias.
+
+The target group is all GBIF human observations of wild mammals in the study area from 1970 onward (GBIF.org 2026b): 391,692 records, 323,231 after cleaning, in 8,750 occupied grid cells. The 8,629 cells with climate data were all used as background. Mule deer (15% of records), harbour seal (9%), and eastern grey squirrel (7%) were the most recorded species; the black bear made up 4%.
+
+## Environmental predictors
+
+The 19 WorldClim 2.1 bioclimatic variables and elevation (Fick and Hijmans 2017) were screened across all study-area cells: 47 of 190 pairs had |*r*| > 0.7. Stepwise removal by variance inflation factor (VIF, threshold 10) retained nine variables, but two retained pairs were still correlated above 0.7 and the set included the mean temperatures of the wettest and driest quarters, which can produce abrupt spatial artefacts. Six predictors were chosen instead for ecological interpretability, with all pairwise |*r*| ≤ 0.61 and all VIF < 10:
+
+| Variable | Description | VIF |
+|---|---|---|
+| bio10 | Mean temperature of the warmest quarter | 4.54 |
+| bio6 | Minimum temperature of the coldest month | 6.07 |
+| bio12 | Annual precipitation | 8.63 |
+| bio18 | Precipitation of the warmest quarter | 4.60 |
+| bio15 | Precipitation seasonality (coefficient of variation) | 1.77 |
+| elev | Elevation | 2.72 |
+
+## Model fitting, tuning, and selection
+
+Models were fitted with maxnet (Phillips et al. 2017), the R implementation of MaxEnt as a penalized generalized linear model, and tuned with ENMeval 2.0.6 (Kass et al. 2021). Twenty candidate models combined four feature classes (linear; linear and quadratic; linear, quadratic, and hinge; hinge) with five regularization multipliers (0.5, 1, 2, 3, 4).
+
+**Validation.** Spatially blocked cross-validation with four blocks, split by latitude and longitude lines to give similar numbers of presences per block. Blocks test a model's ability to predict into areas it was not trained on, which random cross-validation overestimates when records are spatially clustered. All British Columbia presences fell in two of the four blocks, together with northern Washington; transfer to BC alone is tested separately (sensitivity analysis C).
+
+**Selection.** The model with the lowest 10th-percentile training presence omission rate on held-out blocks, with ties broken by the highest validation AUC (sequential criteria, Radosavljevic and Anderson 2014). The lowest-AICc model is reported for comparison. Two candidates for the corrected model (hinge features, regularization 3 and 4) failed to fit on one block and were excluded.
+
+**Evaluation statistics.** Validation AUC (area under the receiver operating characteristic curve, presences against background), the continuous Boyce index (CBI; Hirzel et al. 2006), and the 10th-percentile omission rate (expected value 0.10).
+
+**Output.** Predictions use the cloglog transform, giving relative suitability from 0 to 1, reported on the site from 0 to 100. Predictor values beyond the training range are clamped. "Suitable" in the agreement maps means above a model's 10th-percentile training presence threshold.
+
+## Results summary
+
+| Model | Background | Selected settings | Validation AUC (SD) | CBI | 10th-percentile omission |
+|---|---|---|---|---|---|
+| Sasquatch, uncorrected | 10,000 random cells | LQ, regularization 0.5 | 0.877 (0.081) | 0.709 | 0.139 |
+| Sasquatch, corrected (main) | Target group, 8,629 cells | LQ, regularization 1 | 0.762 (0.131) | 0.779 | 0.131 |
+| American black bear | Target group, 8,629 cells | LQH, regularization 4 | 0.670 (0.100) | 0.613 | 0.044 |
+
+AUC values are not comparable between the uncorrected and corrected models, because each is calculated against its own background: the corrected model is tested against places where people record wildlife, which is a harder discrimination than against the whole landscape. The two Sasquatch maps rank places similarly (Spearman ρ = 0.977 across the study area; 0.961 in BC). The correction raises the median BC suitability from 0.022 to 0.089 and tends to lower scores in heavily recorded areas such as the Lower Mainland (lower in 65% of cells there).
+
+## Sensitivity analyses
+
+Each analysis changes one element of the main model.
+
+| Analysis | Presences (BC) | Selected settings | Validation AUC | CBI | BC cells ≥ 0.5 | Spearman ρ with main BC map |
+|---|---|---|---|---|---|---|
+| Main model | 615 (56) | LQ, 1 | 0.762 | 0.779 | 6.6% | 1 |
+| A. Class A reports only | 285 (23) | LQ, 2 | 0.734 | 0.522 | 6.4% | 0.965 |
+| B. BC uncertainty up to 20 km | 636 (77) | LQ, 1 | 0.758 | 0.768 | 7.1% | 0.998 |
+| C. Trained on Washington and Oregon only | 559 (0) | LQH, 0.5 | 0.732 | 0.635 | 19.9% | 0.440 |
+
+The British Columbia map was robust to report class (A) and to the precision rule (B). Model C, trained without BC data, transferred poorly to BC: evaluated on the 56 BC presences against BC target-group cells, it had an AUC of 0.595 and a CBI of 0.49, and 30.4% of BC presences fell below its 10th-percentile training threshold (0.10 expected). It rated much of the BC coast and the Columbia and Kootenay valleys as suitable, while BC reports are concentrated in the south. Model C is also the most complex (56 coefficients) and may extrapolate beyond its training conditions; an extrapolation analysis was not done.
+
+## Niche overlap
+
+Overlap between the main Sasquatch model and the black bear model was measured in two ways.
+
+- **Geographic space:** Schoener's *D* and Warren's *I* (Warren et al. 2008) between the two prediction surfaces, each rescaled to sum to one.
+- **Environmental space:** the framework of Broennimann et al. (2012) in the ecospat package. A principal component analysis of the six predictors was calibrated on the target-group background cells (occurrences given zero weight). Occurrence densities were kernel-smoothed on a 100 × 100 grid of the first two axes, which explain 44.8% and 33.3% of the variation, and corrected for environment availability.
+- **Tests:** a niche equivalency (identity) test, with species labels reshuffled 1,000 times and the alternative that observed *D* is lower than expected; and a niche similarity (background) test, with each density shifted at random within the background 1,000 times and the alternative that observed *D* is higher than expected.
+
+Results are on the [Sasquatch or bear?](sasquatch-or-bear.qmd) page.
+
+## Reporting rates
+
+Reports were treated as passive surveillance data. Reporting rates by region were calculated as Class A and B reports from 1970 to 2025 per 100 grid cells with wildlife records, and per 10,000 wildlife records. Rate ratios compared with British Columbia have 95% Wald confidence intervals on the log scale, with standard error √(1/*a* + 1/*b*) for report counts *a* and *b* and the denominators treated as fixed. Results are on the [Observer bias](observer-bias.qmd) page.
+
+## Limitations
+
+- **The data are reports, not animals.** The models describe where reports were made. Suitability scores rank places by similarity to reporting locations; they are not probabilities of presence.
+- **Reporting propensity.** The target-group background addresses spatial variation in sampling effort, not differences in whether people report to BFRO. The reporting rate in Washington was 13 times that in British Columbia, so the training data are dominated by Washington and Oregon.
+- **Positional uncertainty.** Many BC reports are located to within several kilometres only, and 30 of 86 eligible BC reports were excluded by the 10 km rule (sensitivity analysis B).
+- **Bias in the comparison species.** Black bear records come mainly from iNaturalist and carry their own sampling biases. Using the same background for both species makes the comparison consistent, not unbiased.
+- **Predictors.** Climate and elevation only. Land cover, roads, and human population were not included as predictors, so the models cannot distinguish habitat from access.
+- **Statistical power.** With 615 and 2,609 records, the equivalency test can detect small differences between niches.
+- **Temporal mismatch.** Reports span 1970 to 2026; the climate baseline is 1970 to 2000.
+
+## Software
+
+R 4.6, with terra, sf, dplyr, ENMeval 2.0.6, maxnet 0.1.4, ecospat 4.1.4, rgbif 3.9.0, and rnaturalearth. Site built with Quarto; interactive map with Leaflet 1.9.4; place search by OpenStreetMap Nominatim.
+
+## Data sources
+
+- Bigfoot Field Researchers Organization. Geographic database and Google Earth file of geocoded reports. <https://www.bfro.net/> (retrieved 3 December 2026).
+- GBIF.org (2026a). GBIF Occurrence Download (American black bear), 3 December 2026. <https://doi.org/10.15468/dl.8b6be6>
+- GBIF.org (2026b). GBIF Occurrence Download (Mammalia), 3 December 2026. <https://doi.org/10.15468/dl.248szf>
+- WorldClim 2.1, 5 arc-minutes (Fick and Hijmans 2017).
+- Natural Earth, 1:10m admin 1 boundaries (public domain).
+
+## References
+
+Broennimann, O. et al. (2012). Measuring ecological niche overlap from occurrence and spatial environmental data. *Global Ecology and Biogeography* 21(4): 481-497. <https://doi.org/10.1111/j.1466-8238.2011.00698.x>
+
+Fick, S. E. and Hijmans, R. J. (2017). WorldClim 2: new 1-km spatial resolution climate surfaces for global land areas. *International Journal of Climatology* 37(12): 4302-4315.
+
+Hirzel, A. H., Le Lay, G., Helfer, V., Randin, C., and Guisan, A. (2006). Evaluating the ability of habitat suitability models to predict species presences. *Ecological Modelling* 199: 142-152. <https://doi.org/10.1016/j.ecolmodel.2006.05.017>
+
+Kass, J. M. et al. (2021). ENMeval 2.0: redesigned for customizable and reproducible modeling of species' niches and distributions. *Methods in Ecology and Evolution* 12(9): 1602-1608. <https://doi.org/10.1111/2041-210X.13628>
+
+Lozier, J. D., Aniello, P., and Hickerson, M. J. (2009). Predicting the distribution of Sasquatch in western North America: anything goes with ecological niche modelling. *Journal of Biogeography* 36(9): 1623-1627. <https://doi.org/10.1111/j.1365-2699.2009.02152.x>
+
+Phillips, S. J. et al. (2009). Sample selection bias and presence-only distribution models: implications for background and pseudo-absence data. *Ecological Applications* 19(1): 181-197. <https://doi.org/10.1890/07-2153.1>
+
+Phillips, S. J., Anderson, R. P., Dudík, M., Schapire, R. E., and Blair, M. E. (2017). Opening the black box: an open-source release of Maxent. *Ecography* 40(7): 887-893. <https://doi.org/10.1111/ecog.03049>
+
+Radosavljevic, A. and Anderson, R. P. (2014). Making better Maxent models of species distributions: complexity, overfitting and evaluation. *Journal of Biogeography* 41(4): 629-643. <https://doi.org/10.1111/jbi.12227>
+
+Warren, D. L., Glor, R. E., and Turelli, M. (2008). Environmental niche equivalency versus conservatism: quantitative approaches to niche evolution. *Evolution* 62(11): 2868-2883.
