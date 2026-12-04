@@ -7,60 +7,46 @@
     "text": "Species distribution models are used to map habitat for species at risk, plan protected areas, and project the effects of climate change. Most of them are built from presence-only records: museum specimens, survey data, and, increasingly, observations shared by the public through platforms such as iNaturalist. The models are only as good as those records.\nIn 2009, Lozier, Aniello, and Hickerson made this point by modelling Sasquatch. Using reports from the Bigfoot Field Researchers Organization (BFRO), they produced a well-performing model of Sasquatch habitat in western North America and found its niche indistinguishable from that of the American black bear. They described the paper as a tongue-in-cheek response to the rapid growth of niche modelling, and their aim was serious: to show how convincing a model can be when its occurrence records are questionable.\nThis project repeats the exercise for British Columbia with current data and methods, and adds what has become standard practice since 2009: spatially blocked cross-validation, a correction for sampling effort, sensitivity analyses, and an explicit look at who makes the reports. The species is unusual. The methods, and the problems they expose, are the same as for any species."
   },
   {
+    "objectID": "about.html#why-model-sasquatch",
+    "href": "about.html#why-model-sasquatch",
+    "title": "About",
+    "section": "",
+    "text": "Species distribution models are used to map habitat for species at risk, plan protected areas, and project the effects of climate change. Most of them are built from presence-only records: museum specimens, survey data, and, increasingly, observations shared by the public through platforms such as iNaturalist. The models are only as good as those records.\nIn 2009, Lozier, Aniello, and Hickerson made this point by modelling Sasquatch. Using reports from the Bigfoot Field Researchers Organization (BFRO), they produced a well-performing model of Sasquatch habitat in western North America and found its niche indistinguishable from that of the American black bear. They described the paper as a tongue-in-cheek response to the rapid growth of niche modelling, and their aim was serious: to show how convincing a model can be when its occurrence records are questionable.\nThis project repeats the exercise for British Columbia with current data and methods, and adds what has become standard practice since 2009: spatially blocked cross-validation, a correction for sampling effort, sensitivity analyses, and an explicit look at who makes the reports. The species is unusual. The methods, and the problems they expose, are the same as for any species."
+  },
+  {
+    "objectID": "about.html#why-data-quality-matters",
+    "href": "about.html#why-data-quality-matters",
+    "title": "About",
+    "section": "Why data quality matters",
+    "text": "Why data quality matters\nThe issues on this site are the ones that affect real species distribution models and public health surveillance alike.\n\nSampling effort. Records cluster where people go: near roads, towns, and trails. A model can mistake access for habitat. See Observer bias.\nReporting propensity. Whether a sighting becomes a record depends on who sees it and whether they know where to report it. Reporting rates for Sasquatch differ by a factor of 13 between Washington and British Columbia.\nMisidentification. A record is only as reliable as the identification behind it. BFRO grades reports by the conditions of the sighting, and Lozier et al. suggested that many reports are of black bears. See Sasquatch or bear?.\nPositional uncertainty. Many records are located to within kilometres, not metres, which limits the resolution a model can support.\nGood statistics are not good data. The uncorrected model has a validation AUC of 0.88. Performance statistics measure how well a model reproduces its records, not whether the records are right."
+  },
+  {
+    "objectID": "about.html#the-name-sasquatch",
+    "href": "about.html#the-name-sasquatch",
+    "title": "About",
+    "section": "The name Sasquatch",
+    "text": "The name Sasquatch\nThe word Sasquatch comes from Halq’eméylem (Upriver Halkomelem), the language of the Sts’ailes and Stó:lō peoples of the Fraser Valley. The Sts’ailes, a Coast Salish First Nation on the Harrison River, write it Sa:sq’ets, and describe Sa:sq’ets as the primary caretaker who watches over the land. A stylized Sasquatch is the Sts’ailes Nation’s logo and appears on its flag. The word entered English through J. W. Burns, a teacher at the Chehalis reserve (now Sts’ailes) in the 1920s and 1930s, whose collection of accounts was published in Maclean’s magazine on 1 April 1929.\nSa:sq’ets is part of the living culture of the Sts’ailes and other Halq’eméylem-speaking peoples. This project is about data and modelling: its subject is the BFRO reports and what statistical models do with them. It makes no claims about Sa:sq’ets, and it is not a commentary on Indigenous knowledge or culture.\nThis project was made on the territories of the Coast Salish peoples, including the kʷikʷəƛ̓əm (Kwikwetlem) First Nation."
+  },
+  {
+    "objectID": "about.html#about-the-author",
+    "href": "about.html#about-the-author",
+    "title": "About",
+    "section": "About the author",
+    "text": "About the author\nEmma Branch is an epidemiologist and PhD candidate in Population and Public Health at the University of British Columbia. She also runs Source to Sea Data, a small independent data consultancy. This is a personal project, made with open data. More projects: emmabranch.github.io.\nThis site is not affiliated with or endorsed by the Bigfoot Field Researchers Organization. Report data are used with credit to BFRO; report text and witness details are not reproduced."
+  },
+  {
+    "objectID": "about.html#sources",
+    "href": "about.html#sources",
+    "title": "About",
+    "section": "Sources",
+    "text": "Sources\n\nLozier, J. D., Aniello, P., and Hickerson, M. J. (2009). Predicting the distribution of Sasquatch in western North America: anything goes with ecological niche modelling. Journal of Biogeography 36(9): 1623-1627. https://doi.org/10.1111/j.1365-2699.2009.02152.x\nSts’ailes. We are Sts’ailes. https://stsailes.com/we-are-stsailes\nSasquatch Crossing Eco Lodge (Sts’ailes). History. https://sasquatchcrossing.ca/history\nThe Canadian Encyclopedia. Sasquatch. https://thecanadianencyclopedia.ca/en/article/sasquatch\nBurns, J. W. (1929). Introducing B.C.’s hairy giants. Maclean’s, 1 April 1929."
+  },
+  {
     "objectID": "observer-bias.html",
     "href": "observer-bias.html",
     "title": "Observer bias",
     "section": "",
     "text": "Species distribution models assume that occurrence records reflect where a species lives. In practice they also reflect sampling effort (where people look) and reporting propensity (whether people who see something report it). Sasquatch reports are a clear case: the records are collected by a volunteer organization, from people who chose to submit them. This page treats the reports as a passive surveillance system and asks how much of their spatial and temporal pattern follows sampling effort."
-  },
-  {
-    "objectID": "map.html",
-    "href": "map.html",
-    "title": "Map",
-    "section": "",
-    "text": "In progress."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Where would Sasquatch live? A species distribution model for British Columbia.",
-    "section": "",
-    "text": "Personal project by Emma Branch · R · Quarto · open data\n\n\nSasquatch reports, modelled with the same methods used for real species, to show what observer bias and data quality do to a habitat suitability map.\nExplore the map How it was built Code on GitHub\nBackground: one stripe per year, 1970 to 2025, brighter in years with more Class A and B reports in BC, Washington, and Oregon. Data: Bigfoot Field Researchers Organization."
-  },
-  {
-    "objectID": "index.html#key-findings",
-    "href": "index.html#key-findings",
-    "title": "Where would Sasquatch live? A species distribution model for British Columbia.",
-    "section": "Key findings",
-    "text": "Key findings\n\nWhere the model points. Under both the corrected and uncorrected models, the Lower Mainland is in the top 5% of BC for predicted suitability. See the interactive map.\nCorrecting for observer bias changes the map only a little. The corrected and uncorrected maps are strongly correlated (Spearman ρ = 0.977). Validation AUC drops from 0.88 to 0.76 with the correction. The two AUCs use different background points, so they are not directly comparable, but the drop is consistent with part of the uncorrected model’s apparent accuracy coming from sampling effort (where people look for wildlife).\nReporting rates differ sharply by region. Per 100 grid cells with wildlife records, there are 26.3 reports in Washington, 8.0 in Oregon, and 2.0 in BC (rate ratio WA/BC 12.97, 95% CI 10.33 to 16.28). See Reporting patterns.\nThe model transfers poorly to BC. Trained on Washington and Oregon only, it predicts BC reports with an AUC of 0.60, and its map correlates weakly with the main model (ρ = 0.44).\nThe predicted niche overlaps heavily with black bear. Of 2,475 BC grid cells predicted suitable for Sasquatch, 2,455 are also predicted suitable for black bear. In environmental space, Schoener’s D is 0.59; the niches are not equivalent (p = 0.001) but are more similar than expected by chance (p = 0.039). See Sasquatch or bear?.\n\nFull details are on the Methods page."
-  },
-  {
-    "objectID": "sasquatch-or-bear.html",
-    "href": "sasquatch-or-bear.html",
-    "title": "Sasquatch or bear?",
-    "section": "",
-    "text": "Lozier, Aniello, and Hickerson (2009) modelled BFRO Sasquatch reports from Washington, Oregon, and California, compared the result with a model for the American black bear (Ursus americanus), and found no significant niche differentiation between the two. They suggested that many reports may be of black bears. This page asks the same question for British Columbia, Washington, and Oregon, with current data, a correction for sampling effort, and two ways of measuring overlap.\nBoth models were fitted the same way, with the same six predictors and the same target-group background (places where people record wild mammals). The black bear model uses 2,609 GBIF records, mostly research-grade iNaturalist observations."
-  },
-  {
-    "objectID": "methods.html",
-    "href": "methods.html",
-    "title": "Methods",
-    "section": "",
-    "text": "This project fits species distribution models to Sasquatch reports using the same methods and standards applied to real species. The aims are to estimate relative habitat suitability across British Columbia, to quantify how much the result depends on sampling effort and reporting, and to compare the Sasquatch niche with that of the American black bear (Ursus americanus), following Lozier, Aniello, and Hickerson (2009). All analysis was done in R; the code is on GitHub as numbered scripts (R/01 to R/16)."
-  },
-  {
-    "objectID": "map.html#how-to-read-this-map",
-    "href": "map.html#how-to-read-this-map",
-    "title": "Map",
-    "section": "How to read this map",
-    "text": "How to read this map\n\nScores are relative habitat suitability from 0 to 100 (cloglog output of MaxEnt models). They rank places by how closely their climate and terrain match the places where reports were made. They are not probabilities that a Sasquatch is present.\nEach cell is 5 arc-minutes, about 6 km east to west and 9 km north to south in BC.\nReport locations are not shown. The report-count overlay gives counts per square of 0.5 degrees latitude by 0.75 degrees longitude (about 55 km across in southern BC), for Class A and B reports from 1970 onward that passed the location checks."
-  },
-  {
-    "objectID": "map.html#download",
-    "href": "map.html#download",
-    "title": "Map",
-    "section": "Download",
-    "text": "Download\n\n  \n    Corrected suitabilityGeoTIFF, values 0 to 100\n  \n    Uncorrected suitabilityGeoTIFF, values 0 to 100\n  \n    Reports per yearCSV, 1970 to 2025\n  \n    Reports by grid squareCSV, counts only\n  \n    Niche overlap resultsCSV, D, I, and tests\n  \n    Read me and citationsText file\n\nModel outputs and tables are shared under CC BY-NC 4.0, because the corrected model and the reporting-rate tables are built on GBIF records licensed for non-commercial use (CC BY-NC). The black bear map is shown on this page but not offered as a file. Climate and elevation values are not offered or shown, because WorldClim’s terms do not allow redistribution; the data are available from WorldClim.\nData: Bigfoot Field Researchers Organization (reports); GBIF.org (black bear and mammal records); WorldClim 2.1 (climate and elevation). Basemap: Esri."
   },
   {
     "objectID": "observer-bias.html#a-passive-surveillance-system",
@@ -96,6 +82,48 @@
     "title": "Observer bias",
     "section": "What the correction does and does not fix",
     "text": "What the correction does and does not fix\n\nSampling effort (where people look): corrected, as far as wildlife recording reflects it. The corrected model compares reports with places where people record wildlife, not with the whole landscape.\nReporting propensity (who reports, and to whom): not corrected. A report needs a witness who knows of BFRO and decides to submit. The difference between Washington and BC is consistent with large differences at this step.\nMisclassification (what was seen): not addressed by any model. Class A and B describe the conditions of a sighting, not the identity of what was seen."
+  },
+  {
+    "objectID": "map.html#how-to-read-this-map",
+    "href": "map.html#how-to-read-this-map",
+    "title": "Map",
+    "section": "How to read this map",
+    "text": "How to read this map\n\nScores are relative habitat suitability from 0 to 100 (cloglog output of MaxEnt models). They rank places by how closely their climate and terrain match the places where reports were made. They are not probabilities that a Sasquatch is present.\nEach cell is 5 arc-minutes, about 6 km east to west and 9 km north to south in BC.\nReport locations are not shown. The report-count overlay gives counts per square of 0.5 degrees latitude by 0.75 degrees longitude (about 55 km across in southern BC), for Class A and B reports from 1970 onward that passed the location checks."
+  },
+  {
+    "objectID": "map.html#download",
+    "href": "map.html#download",
+    "title": "Map",
+    "section": "Download",
+    "text": "Download\n\n  \n    Corrected suitabilityGeoTIFF, values 0 to 100\n  \n    Uncorrected suitabilityGeoTIFF, values 0 to 100\n  \n    Reports per yearCSV, 1970 to 2025\n  \n    Reports by grid squareCSV, counts only\n  \n    Niche overlap resultsCSV, D, I, and tests\n  \n    Read me and citationsText file\n\nModel outputs and tables are shared under CC BY-NC 4.0, because the corrected model and the reporting-rate tables are built on GBIF records licensed for non-commercial use (CC BY-NC). The black bear map is shown on this page but not offered as a file. Climate and elevation values are not offered or shown, because WorldClim’s terms do not allow redistribution; the data are available from WorldClim.\nData: Bigfoot Field Researchers Organization (reports); GBIF.org (black bear and mammal records); WorldClim 2.1 (climate and elevation). Basemap: Esri."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Where would Sasquatch live? A species distribution model for British Columbia.",
+    "section": "",
+    "text": "Personal project by Emma Branch · R · Quarto · open data\n\n\nSasquatch reports, modelled with the same methods used for real species, to show what observer bias and data quality do to a habitat suitability map.\nExplore the map How it was built Code on GitHub\nBackground: one stripe per year, 1970 to 2025, brighter in years with more Class A and B reports in BC, Washington, and Oregon. Data: Bigfoot Field Researchers Organization."
+  },
+  {
+    "objectID": "index.html#key-findings",
+    "href": "index.html#key-findings",
+    "title": "Where would Sasquatch live? A species distribution model for British Columbia.",
+    "section": "Key findings",
+    "text": "Key findings\n\nWhere the model points. Under both the corrected and uncorrected models, the Lower Mainland is in the top 5% of BC for predicted suitability. See the interactive map.\nCorrecting for observer bias changes the map only a little. The corrected and uncorrected maps are strongly correlated (Spearman ρ = 0.977). Validation AUC drops from 0.88 to 0.76 with the correction. The two AUCs use different background points, so they are not directly comparable, but the drop is consistent with part of the uncorrected model’s apparent accuracy coming from sampling effort (where people look for wildlife).\nReporting rates differ sharply by region. Per 100 grid cells with wildlife records, there are 26.3 reports in Washington, 8.0 in Oregon, and 2.0 in BC (rate ratio WA/BC 12.97, 95% CI 10.33 to 16.28). See Reporting patterns.\nThe model transfers poorly to BC. Trained on Washington and Oregon only, it predicts BC reports with an AUC of 0.60, and its map correlates weakly with the main model (ρ = 0.44).\nThe predicted niche overlaps heavily with black bear. Of 2,475 BC grid cells predicted suitable for Sasquatch, 2,455 are also predicted suitable for black bear. In environmental space, Schoener’s D is 0.59; the niches are not equivalent (p = 0.001) but are more similar than expected by chance (p = 0.039). See Sasquatch or bear?.\n\nFull details are on the Methods page."
+  },
+  {
+    "objectID": "index.html#using-these-findings",
+    "href": "index.html#using-these-findings",
+    "title": "Where would Sasquatch live? A species distribution model for British Columbia.",
+    "section": "Using these findings",
+    "text": "Using these findings\nIn plain language. This project uses a standard ecology method, species distribution modelling, to map where Sasquatch reports are most likely given climate and terrain. It is a worked example of how these models behave with imperfect data. It does not test whether Sasquatch exists.\nWhat it shows\n\nReports are not spread evenly. Even after allowing for how much wildlife recording happens in each region, Washington has about 13 times more reports than BC. Differences in reporting habits, such as awareness of BFRO, are one likely explanation.\nA model can score well on standard accuracy measures and still mostly reflect where people look.\nThe conditions linked to Sasquatch reports are very similar to those where black bears are recorded.\n\nWhat it does not show\n\nThat Sasquatch exists, or does not exist.\nThat any individual report is a bear, or anything else. The overlap is in climate and terrain, not a check of single reports.\nWhere to go looking. The map shows predicted conditions on a coarse grid, not report locations, which are not published.\n\nUsing the material\n\nMaps, figures, and data on this site are free to reuse with credit for non-commercial purposes under CC BY-NC 4.0. See Download for files.\nSuggested credit: Emma Branch, Where would Sasquatch live? (2026), emmabranch.github.io/bc-sasquatch.\nReport data come from the Bigfoot Field Researchers Organization (BFRO), which is not affiliated with this project.\nQuestions: via Source to Sea Data."
+  },
+  {
+    "objectID": "sasquatch-or-bear.html",
+    "href": "sasquatch-or-bear.html",
+    "title": "Sasquatch or bear?",
+    "section": "",
+    "text": "Lozier, Aniello, and Hickerson (2009) modelled BFRO Sasquatch reports from Washington, Oregon, and California, compared the result with a model for the American black bear (Ursus americanus), and found no significant niche differentiation between the two. They suggested that many reports may be of black bears. This page asks the same question for British Columbia, Washington, and Oregon, with current data, a correction for sampling effort, and two ways of measuring overlap.\nBoth models were fitted the same way, with the same six predictors and the same target-group background (places where people record wild mammals). The black bear model uses 2,609 GBIF records, mostly research-grade iNaturalist observations."
   },
   {
     "objectID": "sasquatch-or-bear.html#overlap-on-the-map",
@@ -138,6 +166,13 @@
     "title": "Sasquatch or bear?",
     "section": "References",
     "text": "References\nBroennimann, O. et al. (2012). Measuring ecological niche overlap from occurrence and spatial environmental data. Global Ecology and Biogeography 21(4): 481-497. https://doi.org/10.1111/j.1466-8238.2011.00698.x\nLozier, J. D., Aniello, P., and Hickerson, M. J. (2009). Predicting the distribution of Sasquatch in western North America: anything goes with ecological niche modelling. Journal of Biogeography 36(9): 1623-1627. https://doi.org/10.1111/j.1365-2699.2009.02152.x\nWarren, D. L., Glor, R. E., and Turelli, M. (2008). Environmental niche equivalency versus conservatism: quantitative approaches to niche evolution. Evolution 62(11): 2868-2883."
+  },
+  {
+    "objectID": "methods.html",
+    "href": "methods.html",
+    "title": "Methods",
+    "section": "",
+    "text": "This project fits species distribution models to Sasquatch reports using the same methods and standards applied to real species. The aims are to estimate relative habitat suitability across British Columbia, to quantify how much the result depends on sampling effort and reporting, and to compare the Sasquatch niche with that of the American black bear (Ursus americanus), following Lozier, Aniello, and Hickerson (2009). All analysis was done in R; the code is on GitHub as numbered scripts (R/01 to R/16)."
   },
   {
     "objectID": "methods.html#overview",
@@ -243,54 +278,5 @@
     "title": "Methods",
     "section": "References",
     "text": "References\nBroennimann, O. et al. (2012). Measuring ecological niche overlap from occurrence and spatial environmental data. Global Ecology and Biogeography 21(4): 481-497. https://doi.org/10.1111/j.1466-8238.2011.00698.x\nFick, S. E. and Hijmans, R. J. (2017). WorldClim 2: new 1-km spatial resolution climate surfaces for global land areas. International Journal of Climatology 37(12): 4302-4315.\nHirzel, A. H., Le Lay, G., Helfer, V., Randin, C., and Guisan, A. (2006). Evaluating the ability of habitat suitability models to predict species presences. Ecological Modelling 199: 142-152. https://doi.org/10.1016/j.ecolmodel.2006.05.017\nKass, J. M. et al. (2021). ENMeval 2.0: redesigned for customizable and reproducible modeling of species’ niches and distributions. Methods in Ecology and Evolution 12(9): 1602-1608. https://doi.org/10.1111/2041-210X.13628\nLozier, J. D., Aniello, P., and Hickerson, M. J. (2009). Predicting the distribution of Sasquatch in western North America: anything goes with ecological niche modelling. Journal of Biogeography 36(9): 1623-1627. https://doi.org/10.1111/j.1365-2699.2009.02152.x\nPhillips, S. J. et al. (2009). Sample selection bias and presence-only distribution models: implications for background and pseudo-absence data. Ecological Applications 19(1): 181-197. https://doi.org/10.1890/07-2153.1\nPhillips, S. J., Anderson, R. P., Dudík, M., Schapire, R. E., and Blair, M. E. (2017). Opening the black box: an open-source release of Maxent. Ecography 40(7): 887-893. https://doi.org/10.1111/ecog.03049\nRadosavljevic, A. and Anderson, R. P. (2014). Making better Maxent models of species distributions: complexity, overfitting and evaluation. Journal of Biogeography 41(4): 629-643. https://doi.org/10.1111/jbi.12227\nWarren, D. L., Glor, R. E., and Turelli, M. (2008). Environmental niche equivalency versus conservatism: quantitative approaches to niche evolution. Evolution 62(11): 2868-2883."
-  },
-  {
-    "objectID": "about.html#why-model-sasquatch",
-    "href": "about.html#why-model-sasquatch",
-    "title": "About",
-    "section": "",
-    "text": "Species distribution models are used to map habitat for species at risk, plan protected areas, and project the effects of climate change. Most of them are built from presence-only records: museum specimens, survey data, and, increasingly, observations shared by the public through platforms such as iNaturalist. The models are only as good as those records.\nIn 2009, Lozier, Aniello, and Hickerson made this point by modelling Sasquatch. Using reports from the Bigfoot Field Researchers Organization (BFRO), they produced a well-performing model of Sasquatch habitat in western North America and found its niche indistinguishable from that of the American black bear. They described the paper as a tongue-in-cheek response to the rapid growth of niche modelling, and their aim was serious: to show how convincing a model can be when its occurrence records are questionable.\nThis project repeats the exercise for British Columbia with current data and methods, and adds what has become standard practice since 2009: spatially blocked cross-validation, a correction for sampling effort, sensitivity analyses, and an explicit look at who makes the reports. The species is unusual. The methods, and the problems they expose, are the same as for any species."
-  },
-  {
-    "objectID": "about.html#why-data-quality-matters",
-    "href": "about.html#why-data-quality-matters",
-    "title": "About",
-    "section": "Why data quality matters",
-    "text": "Why data quality matters\nThe issues on this site are the ones that affect real species distribution models and public health surveillance alike.\n\nSampling effort. Records cluster where people go: near roads, towns, and trails. A model can mistake access for habitat. See Observer bias.\nReporting propensity. Whether a sighting becomes a record depends on who sees it and whether they know where to report it. Reporting rates for Sasquatch differ by a factor of 13 between Washington and British Columbia.\nMisidentification. A record is only as reliable as the identification behind it. BFRO grades reports by the conditions of the sighting, and Lozier et al. suggested that many reports are of black bears. See Sasquatch or bear?.\nPositional uncertainty. Many records are located to within kilometres, not metres, which limits the resolution a model can support.\nGood statistics are not good data. The uncorrected model has a validation AUC of 0.88. Performance statistics measure how well a model reproduces its records, not whether the records are right."
-  },
-  {
-    "objectID": "about.html#the-name-sasquatch",
-    "href": "about.html#the-name-sasquatch",
-    "title": "About",
-    "section": "The name Sasquatch",
-    "text": "The name Sasquatch\nThe word Sasquatch comes from Halq’eméylem (Upriver Halkomelem), the language of the Sts’ailes and Stó:lō peoples of the Fraser Valley. The Sts’ailes, a Coast Salish First Nation on the Harrison River, write it Sa:sq’ets, and describe Sa:sq’ets as the primary caretaker who watches over the land. A stylized Sasquatch is the Sts’ailes Nation’s logo and appears on its flag. The word entered English through J. W. Burns, a teacher at the Chehalis reserve (now Sts’ailes) in the 1920s and 1930s, whose collection of accounts was published in Maclean’s magazine on 1 April 1929.\nSa:sq’ets is part of the living culture of the Sts’ailes and other Halq’eméylem-speaking peoples. This project is about data and modelling: its subject is the BFRO reports and what statistical models do with them. It makes no claims about Sa:sq’ets, and it is not a commentary on Indigenous knowledge or culture.\nThis project was made on the territories of the Coast Salish peoples, including the kʷikʷəƛ̓əm (Kwikwetlem) First Nation."
-  },
-  {
-    "objectID": "about.html#about-the-author",
-    "href": "about.html#about-the-author",
-    "title": "About",
-    "section": "About the author",
-    "text": "About the author\nEmma Branch is an epidemiologist and PhD candidate in Population and Public Health at the University of British Columbia. She also runs Source to Sea Data, a small independent data consultancy. This is a personal project, made with open data. More projects: emmabranch.github.io.\nThis site is not affiliated with or endorsed by the Bigfoot Field Researchers Organization. Report data are used with credit to BFRO; report text and witness details are not reproduced."
-  },
-  {
-    "objectID": "about.html#sources",
-    "href": "about.html#sources",
-    "title": "About",
-    "section": "Sources",
-    "text": "Sources\n\nLozier, J. D., Aniello, P., and Hickerson, M. J. (2009). Predicting the distribution of Sasquatch in western North America: anything goes with ecological niche modelling. Journal of Biogeography 36(9): 1623-1627. https://doi.org/10.1111/j.1365-2699.2009.02152.x\nSts’ailes. We are Sts’ailes. https://stsailes.com/we-are-stsailes\nSasquatch Crossing Eco Lodge (Sts’ailes). History. https://sasquatchcrossing.ca/history\nThe Canadian Encyclopedia. Sasquatch. https://thecanadianencyclopedia.ca/en/article/sasquatch\nBurns, J. W. (1929). Introducing B.C.’s hairy giants. Maclean’s, 1 April 1929."
-  },
-  {
-    "objectID": "index.html#for-reporters",
-    "href": "index.html#for-reporters",
-    "title": "Where would Sasquatch live? A species distribution model for British Columbia.",
-    "section": "For reporters",
-    "text": "For reporters\nIn plain language. This project uses a standard ecology method, species distribution modelling, to map where Sasquatch reports are most likely given climate and terrain. It is a worked example of how these models behave with imperfect data. It does not test whether Sasquatch exists.\nWhat it shows\n\nReports are not spread evenly. Even after allowing for how much wildlife recording happens in each region, Washington has about 13 times more reports than BC. Differences in reporting habits, such as awareness of BFRO, are one likely explanation.\nA model can score well on standard accuracy measures and still mostly reflect where people look.\nThe conditions linked to Sasquatch reports are very similar to those where black bears are recorded.\n\nWhat it does not show\n\nThat Sasquatch exists, or does not exist.\nThat any individual report is a bear, or anything else. The overlap is in climate and terrain, not a check of single reports.\nWhere to go looking. The map shows predicted conditions on a coarse grid, not report locations, which are not published.\n\nUsing the material\n\nMaps, figures, and data on this site are free to reuse with credit under CC BY 4.0. See Download for files.\nSuggested credit: Emma Branch, Where would Sasquatch live? (2026), emmabranch.github.io/bc-sasquatch.\nReport data come from the Bigfoot Field Researchers Organization (BFRO), which is not affiliated with this project.\nQuestions: via Source to Sea Data."
-  },
-  {
-    "objectID": "index.html#using-these-findings",
-    "href": "index.html#using-these-findings",
-    "title": "Where would Sasquatch live? A species distribution model for British Columbia.",
-    "section": "Using these findings",
-    "text": "Using these findings\nIn plain language. This project uses a standard ecology method, species distribution modelling, to map where Sasquatch reports are most likely given climate and terrain. It is a worked example of how these models behave with imperfect data. It does not test whether Sasquatch exists.\nWhat it shows\n\nReports are not spread evenly. Even after allowing for how much wildlife recording happens in each region, Washington has about 13 times more reports than BC. Differences in reporting habits, such as awareness of BFRO, are one likely explanation.\nA model can score well on standard accuracy measures and still mostly reflect where people look.\nThe conditions linked to Sasquatch reports are very similar to those where black bears are recorded.\n\nWhat it does not show\n\nThat Sasquatch exists, or does not exist.\nThat any individual report is a bear, or anything else. The overlap is in climate and terrain, not a check of single reports.\nWhere to go looking. The map shows predicted conditions on a coarse grid, not report locations, which are not published.\n\nUsing the material\n\nMaps, figures, and data on this site are free to reuse with credit for non-commercial purposes under CC BY-NC 4.0. See Download for files.\nSuggested credit: Emma Branch, Where would Sasquatch live? (2026), emmabranch.github.io/bc-sasquatch.\nReport data come from the Bigfoot Field Researchers Organization (BFRO), which is not affiliated with this project.\nQuestions: via Source to Sea Data."
   }
 ]
