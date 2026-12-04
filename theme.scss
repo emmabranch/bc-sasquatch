@@ -51,3 +51,65 @@
 /* ---------- Spacing ---------- */
 h3 { margin-top: 1.8rem; }
 html { scroll-padding-top: 70px; }
+
+/* ---------- Interactive map (map.qmd, js/sasquatch_map.js) ---------- */
+.sq-controls { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; align-items: center; margin: 0.4rem 0 0.6rem; }
+.sq-layers { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sq-layers button {
+  font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 0.9rem;
+  background: #FFFFFF; color: #111111; border: 2px solid #111111; border-radius: 0;
+  padding: 0.35rem 0.8rem; box-shadow: 3px 3px 0 #111111; cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.sq-layers button:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 #111111; }
+.sq-layers button[aria-pressed="true"] { background: #2E6B00; color: #FFFFFF; }
+.sq-opacity { font-family: "Space Mono", monospace; font-size: 0.78rem; display: flex; align-items: center; gap: 0.5rem; }
+.sq-opacity input { accent-color: #2E6B00; }
+.sq-search { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.6rem; margin: 0.2rem 0 0.2rem; }
+.sq-search label { font-weight: 800; }
+.sq-search input { font-family: inherit; font-size: 1rem; border: 2px solid #111111; border-radius: 0; padding: 0.3rem 0.6rem; min-width: 16rem; background: #FFFFFF; }
+.sq-search button { font-family: inherit; font-weight: 800; background: #111111; color: #A8E04A; border: 2px solid #111111; border-radius: 0;
+  padding: 0.3rem 0.9rem; box-shadow: 3px 3px 0 #FF6A13; cursor: pointer; }
+.sq-search button:disabled { opacity: 0.6; cursor: wait; }
+.sq-search-msg { flex-basis: 100%; font-size: 0.9rem; min-height: 1.4em; }
+.sq-search-credit { font-size: 0.75rem; margin: 0 0 0.6rem; }
+.sq-layer-note { font-size: 0.95rem; line-height: 1.45; margin: 0 0 0.8rem; max-width: 60rem;
+  min-height: 2.9em; }  /* two lines reserved, so the map does not jump between layers */
+.sq-map-wrap { margin-bottom: 3rem; }
+.sq-map-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1.2rem; align-items: start; }
+.sq-map-frame { position: relative; box-shadow: var(--eb-shadow); }
+#sasq-map { height: 640px; background: #F3EEE3; }
+.sq-loading { position: absolute; top: 1rem; left: 50%; transform: translateX(-50%); z-index: 500;
+  background: #FFFFFF; border: 2px solid #111111; padding: 0.3rem 0.8rem; font-family: "Space Mono", monospace; font-size: 0.8rem; }
+.sq-readout { font-family: inherit; color: #111111; background: #FFFFFF; border: var(--eb-line); border-top: 10px solid var(--eb-pop); box-shadow: var(--eb-shadow);
+  padding: 1rem 1.1rem; font-size: 1rem; line-height: 1.5; }
+.sq-readout * { font-family: inherit; color: #111111; }
+.sq-readout-empty { margin: 0; }
+.sq-place { font-weight: 700; margin: 0 0 0.6rem; }
+.sq-region { display: block; font-weight: 400; }
+.sq-table { width: 100%; border-collapse: collapse; margin-bottom: 0.8rem; font-size: 1rem; }
+.sq-table th { font-weight: 800; text-align: left; border-bottom: 2px solid #111111; padding: 0.2rem 0.2rem; }
+.sq-table td { padding: 0.25rem 0.2rem; border-bottom: 1px solid #DCD4C4; vertical-align: middle; }
+.sq-table tr.sq-active td { font-weight: 800; }
+/* Bootstrap gives every table its own background, colour, and font settings;
+   clear them so the readout table matches the text around it */
+.sq-readout .sq-table, .sq-readout .sq-table th, .sq-readout .sq-table td, .sq-readout .sq-table tr {
+  --bs-table-bg: transparent; --bs-table-accent-bg: transparent; --bs-table-striped-bg: transparent;
+  background: transparent !important; box-shadow: none !important;
+  color: #111111 !important; font-family: inherit !important; font-size: 1rem;
+}
+.sq-readout .sq-table td { font-weight: 400; }
+.sq-readout .sq-table tr.sq-active td, .sq-readout .sq-table th { font-weight: 800; }
+.sq-num { text-align: right; width: 3rem; font-variant-numeric: tabular-nums; }
+.sq-bar { display: inline-block; width: 70px; height: 10px; border: 1.5px solid #111111; background: #F3EEE3; vertical-align: middle; }
+.sq-bar span { display: block; height: 100%; background: #2E6B00; }
+.sq-swatch { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #111111; margin-right: 0.4rem; vertical-align: -2px; }
+.sq-agree { font-weight: 700; margin: 0 0 0.6rem; }
+.sq-climate, .sq-effort { margin: 0 0 0.5rem; }
+.sq-effort { font-size: 0.95rem; }
+.sq-legend-note { display: block; max-width: 12rem; font-size: 0.7rem; margin-top: 0.3rem; }
+@media (max-width: 900px) {
+  .sq-map-grid { grid-template-columns: minmax(0, 1fr); }
+  .sq-layer-note { min-height: 4.35em; }  /* three lines on narrow screens */
+  #sasq-map { height: 480px; }
+}

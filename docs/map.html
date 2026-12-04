@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d5445c84ace4a83855c3205cf8e66339.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-65289daa651f61c9e9440f005af92e5e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-d5445c84ace4a83855c3205cf8e66339.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b806fd06d8a6d295e865c69d4b4d2293.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-d0c00373837b1926da651228d03e452a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b806fd06d8a6d295e865c69d4b4d2293.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -83,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -143,12 +143,12 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content column-page" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -158,7 +158,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<div class="quarto-title-meta">
+<div class="quarto-title-meta column-page">
 
     
   
@@ -170,9 +170,52 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>In progress.</p>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+<div class="sq-map-wrap">
+  <div class="sq-controls">
+    <div id="sasq-layers" class="sq-layers" role="group" aria-label="Map layer">
+      <button type="button" data-layer="main" aria-pressed="true" data-note="Sasquatch model with target-group background: compared with places where people record wildlife. The main model.">Corrected</button>
+      <button type="button" data-layer="base" aria-pressed="false" data-note="Sasquatch model with uniform background: assumes every place was equally likely to be searched.">Uncorrected</button>
+      <button type="button" data-layer="bear" aria-pressed="false" data-note="American black bear model, fitted exactly like the main Sasquatch model, from GBIF records.">Black bear</button>
+      <button type="button" data-layer="waor" aria-pressed="false" data-note="Sasquatch model trained on Washington and Oregon reports only, then projected into BC.">Without BC</button>
+      <button type="button" data-layer="agree" aria-pressed="false" data-note="Where the main Sasquatch model and the black bear model each rate a cell as suitable.">Sasquatch vs bear</button>
+    </div>
+    <label class="sq-opacity">Opacity <input id="sasq-opacity" type="range" min="20" max="100" value="85" step="5"></label>
+  </div>
+  <form id="sasq-search" class="sq-search" role="search">
+    <label for="sasq-search-input">Find a place</label>
+    <input id="sasq-search-input" type="search" placeholder="Town, address, or postal code" autocomplete="off">
+    <button type="submit">Search</button>
+    <span id="sasq-search-msg" class="sq-search-msg" aria-live="polite"></span>
+  </form>
+  <p class="sq-search-credit">Search by <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> Nominatim. Your search text is sent to OpenStreetMap's service; this site does not store it.</p>
+  <p id="sasq-layer-note" class="sq-layer-note">Sasquatch model with target-group background: compared with places where people record wildlife. The main model.</p>
+
+  <div class="sq-map-grid">
+    <div class="sq-map-frame">
+      <div id="sasq-map" role="region" aria-label="Interactive habitat suitability map"></div>
+      <p id="sasq-loading" class="sq-loading">Loading map data…</p>
+    </div>
+    <div id="sasq-readout" class="sq-readout" aria-live="polite">
+      <p class="sq-readout-empty">Click anywhere in BC, Washington, or Oregon to see that 5-minute cell's score under each model, its climate, and how much wildlife recording happens there.</p>
+    </div>
+  </div>
+</div>
+
+<script src="js/sasquatch_map.js"></script>
+<section id="how-to-read-this-map" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-read-this-map">How to read this map</h2>
+<ul>
+<li>Scores are relative habitat suitability from 0 to 100 (cloglog output of MaxEnt models). They rank places by how closely their climate and terrain match the places where reports were made. They are not probabilities that a Sasquatch is present.</li>
+<li>Each cell is 5 arc-minutes, about 6 km east to west and 9 km north to south in BC.</li>
+<li>Report locations are not shown. Report counts on a coarse grid will be added to this page.</li>
+</ul>
+<p>Data: Bigfoot Field Researchers Organization (reports); GBIF.org (black bear and mammal records); WorldClim 2.1 (climate and elevation). Basemap: Esri.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <!-- Shared portfolio footer. Master copy: /Users/ecox/projects/_brand-kit/footer.html -->
