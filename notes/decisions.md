@@ -110,3 +110,29 @@ Decisions made during the analysis, with reasons, for the Methods page.
   reports are about 14 times more common in WA than in BC. Likely
   differences in reporting to BFRO by jurisdiction (cause not
   established; (verify) before stating any reason).
+
+## Sensitivity analyses (step 9, 2026-12-03)
+
+All use target-group background; compared with the main model (sasq_tgb).
+
+| Analysis | Presences (BC) | Settings | Val. AUC | CBI | OR10 | BC median | BC >= 0.5 | rho vs main (BC) |
+|---|---|---|---|---|---|---|---|---|
+| Main | 615 (56) | LQ rm 1 | 0.762 | 0.779 | 0.131 | 0.089 | 6.6% | 1 |
+| A. Class A only | 285 (23) | LQ rm 2 | 0.734 | 0.522 | 0.113 | 0.100 | 6.4% | 0.965 |
+| B. BC up to 20 km | 636 (77) | LQ rm 1 | 0.758 | 0.768 | 0.135 | 0.110 | 7.1% | 0.998 |
+| C. Trained on WA and OR | 559 (0) | LQH rm 0.5 | 0.732 | 0.635 | 0.124 | 0.086 | 19.9% | 0.440 |
+
+- A and B: the BC map is robust to report class and to the 10 km
+  precision rule. Class A only has a lower CBI, consistent with fewer
+  presences.
+- C, independent evaluation on the 56 BC presences against BC
+  target-group cells: AUC 0.595, CBI 0.49, omission at the training
+  10th-percentile threshold 0.304 (0.10 expected).
+- C predicts much of the BC coast (central and north coast fjords,
+  Haida Gwaii) and the Columbia and Kootenay valleys as suitable
+  (BC 90th percentile 0.764 vs 0.370). BC reports are concentrated in
+  the south, so the WA and OR model transfers poorly to BC. Plain
+  reading: on climate alone, western WA conditions extend up the BC
+  coast, but BC reports do not follow them; the BC map depends on
+  including BC reports. C is a complex model (56 coefficients) and may
+  extrapolate; a MESS or similar extrapolation check is an option.
