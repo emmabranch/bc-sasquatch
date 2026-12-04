@@ -136,3 +136,40 @@ All use target-group background; compared with the main model (sasq_tgb).
   coast, but BC reports do not follow them; the BC map depends on
   including BC reports. C is a complex model (56 coefficients) and may
   extrapolate; a MESS or similar extrapolation check is an option.
+
+## Black bear model and niche overlap (step 10, 2026-12-03)
+
+Bear model (same background, predictors, and procedure as main model):
+- 2,609 presences; selected LQH rm 4; validation AUC 0.670 (SD 0.10);
+  CBI 0.613; OR10 0.044; 26 coefficients.
+- Blocks 3 and 4 are BC only (652 each); blocks 1 and 2 mix BC, WA, OR.
+- BC median suitability 0.656; 96.1% of BC cells >= 0.5. Bears are
+  recorded across most places people record mammals, so the model
+  discriminates weakly against the target-group background (expected for
+  a widespread generalist).
+
+Niche overlap, Sasquatch (main model) vs black bear:
+- Geographic (prediction maps): D 0.554, I 0.849 (study area);
+  D 0.598, I 0.867 (BC).
+- Environmental (ecospat, PCA on 6 predictors calibrated on 8,629
+  target-group cells; axes 1 and 2 explain 44.8% and 33.3%):
+  D 0.589, I 0.813.
+- Equivalency test (1,000 reps, alternative "lower"): p = 0.001;
+  mean simulated D 0.833. Observed overlap is lower than expected if
+  both sets of records came from one niche: niches not equivalent.
+- Similarity test (1,000 reps, rand.type 1, alternative "higher"):
+  p = 0.039; mean simulated D 0.180. Overlap is higher than expected
+  from the shared environment alone.
+- Plain reading: more similar than chance, but not identical. Sasquatch
+  reports occupy part of the bear's niche (bears are widespread).
+- Caveats: unequal and large samples (615 vs 2,609) give the equivalency
+  test high power to detect small differences. Lozier et al. (2009)
+  described the two niches as statistically indistinguishable; check
+  exactly which tests and wording they used before comparing (verify).
+- PCA loadings printed by the script are on an unexpected scale
+  (values up to about 84, not correlations between -1 and 1; likely
+  from the unnormalised row weights) (verify). Signs and
+  relative sizes are correct; axis 1 is mainly winter cold (bio6) and
+  elevation, axis 2 mainly summer precipitation vs summer warmth
+  (bio18 vs bio10). Recompute as correlations for any figure. D values
+  are unaffected (uniform scaling of both axes).
