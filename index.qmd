@@ -61,3 +61,26 @@ Sasquatch reports, modelled with the same methods used for real species, to show
 - **The predicted niche overlaps heavily with black bear.** Of 2,475 BC grid cells predicted suitable for Sasquatch, 2,455 are also predicted suitable for black bear. In environmental space, Schoener's D is 0.59; the niches are not equivalent (p = 0.001) but are more similar than expected by chance (p = 0.039). See [Sasquatch or bear?](sasquatch-or-bear.qmd).
 
 Full details are on the [Methods](methods.qmd) page.
+
+## Using these findings
+
+**In plain language.** This project uses a standard ecology method, species distribution modelling, to map where Sasquatch reports are most likely given climate and terrain. It is a worked example of how these models behave with imperfect data. It does not test whether Sasquatch exists.
+
+**What it shows**
+
+- Reports are not spread evenly. Even after allowing for how much wildlife recording happens in each region, Washington has about 13 times more reports than BC. Differences in reporting habits, such as awareness of BFRO, are one likely explanation.
+- A model can score well on standard accuracy measures and still mostly reflect where people look.
+- The conditions linked to Sasquatch reports are very similar to those where black bears are recorded.
+
+**What it does not show**
+
+- That Sasquatch exists, or does not exist.
+- That any individual report is a bear, or anything else. The overlap is in climate and terrain, not a check of single reports.
+- Where to go looking. The map shows predicted conditions on a coarse grid, not report locations, which are not published.
+
+**Using the material**
+
+- Maps, figures, and data on this site are free to reuse with credit under CC BY 4.0. See [Download](map.qmd#download) for files.
+- Suggested credit: Emma Branch, *Where would Sasquatch live?* (2026), emmabranch.github.io/bc-sasquatch.
+- Report data come from the Bigfoot Field Researchers Organization (BFRO), which is not affiliated with this project.
+- Questions: via [Source to Sea Data](https://sourcetoseadata.ca/).
