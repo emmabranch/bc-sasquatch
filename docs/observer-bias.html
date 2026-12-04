@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d5445c84ace4a83855c3205cf8e66339.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-65289daa651f61c9e9440f005af92e5e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-d5445c84ace4a83855c3205cf8e66339.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dcfb8c06451ac13e381e92822d706811.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-57623a744e98a88cf9c729a8a53e74cf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dcfb8c06451ac13e381e92822d706811.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -170,9 +170,203 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>In progress.</p>
+<p>Species distribution models assume that occurrence records reflect where a species lives. In practice they also reflect sampling effort (where people look) and reporting propensity (whether people who see something report it). Sasquatch reports are a clear case: the records are collected by a volunteer organization, from people who chose to submit them. This page treats the reports as a passive surveillance system and asks how much of their spatial and temporal pattern follows sampling effort.</p>
+<section id="a-passive-surveillance-system" class="level2">
+<h2 class="anchored" data-anchor-id="a-passive-surveillance-system">A passive surveillance system</h2>
+<p>The Bigfoot Field Researchers Organization (BFRO) grades each report by how likely it is to be a misinterpretation, not by how credible the witness is (<a href="https://www.bfro.net/gdb/classify.asp">BFRO classification</a>). The grades can be compared with how public health surveillance grades cases by certainty.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>BFRO class</th>
+<th>BFRO’s criteria (paraphrased)</th>
+<th>Closest surveillance analogue</th>
+<th>Included</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>A clear sighting where misidentifying another animal can be ruled out with more confidence; also well-documented footprints</td>
+<td>Confirmed case</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>A distant, poorly lit, or partial sighting, or sounds only</td>
+<td>Probable or possible case</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Second-hand or third-hand accounts, or untraceable sources</td>
+<td>Unverified report (excluded)</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>As in most passive surveillance, ascertainment depends on people noticing something, deciding it is worth reporting, and knowing where to report it. Each of those steps can vary between places and over time, which introduces ascertainment bias.</p>
+</section>
+<section id="reporting-rates-by-region" class="level2">
+<h2 class="anchored" data-anchor-id="reporting-rates-by-region">Reporting rates by region</h2>
+<p>To compare regions, report counts are divided by a measure of sampling effort: the number of 5-minute grid cells (about 6 by 9 km in BC) where people have recorded wild mammals on GBIF, mostly through iNaturalist. This is the same measure the corrected model uses for its background.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-rates" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Bar chart. Sasquatch reports per 100 cells with wildlife records: British Columbia 2.0, Oregon 8.0, Washington 26.3.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="observer-bias_files/figure-html/fig-rates-1.png" class="img-fluid figure-img" alt="Bar chart. Sasquatch reports per 100 cells with wildlife records: British Columbia 2.0, Oregon 8.0, Washington 26.3." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Class A and B reports from 1970 to 2025 per 100 grid cells with wildlife records.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Per cell with wildlife records, Sasquatch reports were 13.0 times as common in Washington as in British Columbia, rate ratio 13.0 (95% CI 10.3 to 16.3), and 3.9 times as common in Oregon, 3.9 (95% CI 3.1 to 5.1). Using the number of wildlife records instead of cells as the denominator gives a Washington to BC rate ratio of 8.3 (95% CI 6.6 to 10.4). Counting only the reports used in the model (one per cell) gives similar results.</p>
+<div class="cell">
+<div id="tbl-rr" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Reporting rate ratios compared with British Columbia. 95% confidence intervals are Wald intervals on the log scale, with the denominators treated as fixed.
+</figcaption>
+<div aria-describedby="tbl-rr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 10%">
+<col style="width: 26%">
+<col style="width: 10%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Reports counted</th>
+<th style="text-align: left;">Comparison</th>
+<th style="text-align: left;">Denominator</th>
+<th style="text-align: left;">Rate ratio</th>
+<th style="text-align: left;">95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">All Class A and B reports, 1970 to 2025</td>
+<td style="text-align: left;">OR vs BC</td>
+<td style="text-align: left;">Cells with wildlife records</td>
+<td style="text-align: left;">3.94</td>
+<td style="text-align: left;">3.06 to 5.08</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">All Class A and B reports, 1970 to 2025</td>
+<td style="text-align: left;">WA vs BC</td>
+<td style="text-align: left;">Cells with wildlife records</td>
+<td style="text-align: left;">12.97</td>
+<td style="text-align: left;">10.33 to 16.28</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">All Class A and B reports, 1970 to 2025</td>
+<td style="text-align: left;">OR vs BC</td>
+<td style="text-align: left;">Wildlife records</td>
+<td style="text-align: left;">4.01</td>
+<td style="text-align: left;">3.11 to 5.17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">All Class A and B reports, 1970 to 2025</td>
+<td style="text-align: left;">WA vs BC</td>
+<td style="text-align: left;">Wildlife records</td>
+<td style="text-align: left;">8.30</td>
+<td style="text-align: left;">6.61 to 10.41</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Model presences (one per 5’ cell)</td>
+<td style="text-align: left;">OR vs BC</td>
+<td style="text-align: left;">Cells with wildlife records</td>
+<td style="text-align: left;">5.18</td>
+<td style="text-align: left;">3.82 to 7.01</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Model presences (one per 5’ cell)</td>
+<td style="text-align: left;">WA vs BC</td>
+<td style="text-align: left;">Cells with wildlife records</td>
+<td style="text-align: left;">14.37</td>
+<td style="text-align: left;">10.86 to 19.01</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Model presences (one per 5’ cell)</td>
+<td style="text-align: left;">OR vs BC</td>
+<td style="text-align: left;">Wildlife records</td>
+<td style="text-align: left;">5.26</td>
+<td style="text-align: left;">3.89 to 7.13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Model presences (one per 5’ cell)</td>
+<td style="text-align: left;">WA vs BC</td>
+<td style="text-align: left;">Wildlife records</td>
+<td style="text-align: left;">9.19</td>
+<td style="text-align: left;">6.95 to 12.16</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>The climate does not change abruptly at the border, and the suitability maps change gradually across it. The reporting rate changes sharply. The corrected model accounts for spatial variation in sampling effort, but not for differences in reporting propensity. That difference is large enough that the BC map depends on including BC’s own reports: a model trained only on Washington and Oregon reports showed poor transferability to BC (AUC 0.60 on the BC reports; see <a href="./methods.html">Methods</a>).</p>
+</section>
+<section id="reports-over-time" class="level2">
+<h2 class="anchored" data-anchor-id="reports-over-time">Reports over time</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-years" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two stacked bar charts by year. Sasquatch reports rise to a peak of 49 in 2004 and fall to an average of about 9 a year from 2015. Wildlife records are near zero before 2010 and rise steeply to about 41,000 in 2025.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-years-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="observer-bias_files/figure-html/fig-years-1.png" class="img-fluid figure-img" alt="Two stacked bar charts by year. Sasquatch reports rise to a peak of 49 in 2004 and fall to an average of about 9 a year from 2015. Wildlife records are near zero before 2010 and rise steeply to about 41,000 in 2025." width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-years-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Sasquatch reports (top) and GBIF wildlife records (bottom) per year in BC, Washington, and Oregon, 1970 to 2025.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Reports averaged about 9 a year in 1970 to 1989, 39 a year in 2000 to 2006 (the peak was 2004, with 49), and about 9 a year in 2015 to 2025. Wildlife recording followed a different path: 88% of the GBIF mammal records in the study area date from 2015 onward, rising from 743 in 2010 to 40,788 in 2025. There are more wildlife records than at any time in the record, and fewer Sasquatch reports. Changes in BFRO’s own activity and profile over time may influence the report curve but are not measured here.</p>
+</section>
+<section id="seasonality" class="level2">
+<h2 class="anchored" data-anchor-id="seasonality">Seasonality</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-months" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Paired bar chart by month. Reports peak from July to October at 13 to 14 percent per month. Wildlife records peak from June to August. In October, reports are 13 percent of the total and wildlife records 7 percent.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-months-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="observer-bias_files/figure-html/fig-months-1.png" class="img-fluid figure-img" alt="Paired bar chart by month. Reports peak from July to October at 13 to 14 percent per month. Wildlife records peak from June to August. In October, reports are 13 percent of the total and wildlife records 7 percent." width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-months-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Share of reports and of wildlife records in each month.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Reports are concentrated from July to October, at 13 to 14% of the year’s total in each month. Wildlife recording peaks earlier, from June to August. The largest difference is in October: 13% of reports against 7% of wildlife records. Autumn hunting seasons put people in the backcountry who are unlikely to use wildlife recording apps, which is one possible explanation; it is not tested here. BFRO reports often give only a season or a year, and it is not documented how the map file assigns a month in those cases, so the monthly pattern should be read with care.</p>
+</section>
+<section id="what-the-correction-does-and-does-not-fix" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-correction-does-and-does-not-fix">What the correction does and does not fix</h2>
+<ul>
+<li><strong>Sampling effort (where people look):</strong> corrected, as far as wildlife recording reflects it. The corrected model compares reports with places where people record wildlife, not with the whole landscape.</li>
+<li><strong>Reporting propensity (who reports, and to whom):</strong> not corrected. A report needs a witness who knows of BFRO and decides to submit. The difference between Washington and BC is consistent with large differences at this step.</li>
+<li><strong>Misclassification (what was seen):</strong> not addressed by any model. Class A and B describe the conditions of a sighting, not the identity of what was seen.</li>
+</ul>
 
 
+</section>
 
 </main> <!-- /main -->
 <!-- Shared portfolio footer. Master copy: /Users/ecox/projects/_brand-kit/footer.html -->

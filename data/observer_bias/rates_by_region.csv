@@ -1,0 +1,7 @@
+region,reports,recorded_cells,wildlife_records,counting,per_100_cells,per_10k_records
+BC,86,4245,90860,"All Class A and B reports, 1970 to 2025",2.026,9.465
+OR,193,2416,50862,"All Class A and B reports, 1970 to 2025",7.988,37.946
+WA,549,2089,69910,"All Class A and B reports, 1970 to 2025",26.281,78.53
+BC,56,4245,90860,Model presences (one per 5' cell),1.319,6.163
+OR,165,2416,50862,Model presences (one per 5' cell),6.829,32.441
+WA,396,2089,69910,Model presences (one per 5' cell),18.956,56.644

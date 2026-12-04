@@ -1,0 +1,9 @@
+counting,comparison,denominator,rr,lower,upper
+"All Class A and B reports, 1970 to 2025",OR vs BC,per_100_cells,3.94,3.06,5.08
+"All Class A and B reports, 1970 to 2025",WA vs BC,per_100_cells,12.97,10.33,16.28
+"All Class A and B reports, 1970 to 2025",OR vs BC,per_10k_records,4.01,3.11,5.17
+"All Class A and B reports, 1970 to 2025",WA vs BC,per_10k_records,8.3,6.61,10.41
+Model presences (one per 5' cell),OR vs BC,per_100_cells,5.18,3.82,7.01
+Model presences (one per 5' cell),WA vs BC,per_100_cells,14.37,10.86,19.01
+Model presences (one per 5' cell),OR vs BC,per_10k_records,5.26,3.89,7.13
+Model presences (one per 5' cell),WA vs BC,per_10k_records,9.19,6.95,12.16

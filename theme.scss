@@ -155,3 +155,9 @@ html { scroll-padding-top: 70px; }
   #sasq-map { height: 480px; }
   .sq-map-frame { --sq-map-h: 480px; }
 }
+
+/* ---------- Captions ----------
+   Table and figure captions left-aligned, as in scientific style guides
+   (Quarto centres table captions by default) */
+.quarto-float-caption, .quarto-float-caption-top, .quarto-float-caption-bottom,
+figcaption, caption, .table-caption, .figure-caption { text-align: left !important; }

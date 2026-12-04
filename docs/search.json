@@ -11,7 +11,7 @@
     "href": "observer-bias.html",
     "title": "Observer bias",
     "section": "",
-    "text": "In progress."
+    "text": "Species distribution models assume that occurrence records reflect where a species lives. In practice they also reflect sampling effort (where people look) and reporting propensity (whether people who see something report it). Sasquatch reports are a clear case: the records are collected by a volunteer organization, from people who chose to submit them. This page treats the reports as a passive surveillance system and asks how much of their spatial and temporal pattern follows sampling effort."
   },
   {
     "objectID": "map.html",
@@ -61,5 +61,40 @@
     "title": "Map",
     "section": "Download",
     "text": "Download\n\n  \n    Corrected suitabilityGeoTIFF, values 0 to 100\n  \n    Uncorrected suitabilityGeoTIFF, values 0 to 100\n  \n    Reports per yearCSV, 1970 to 2025\n  \n    Reports by grid squareCSV, counts only\n  \n    Niche overlap resultsCSV, D, I, and tests\n  \n    Read me and citationsText file\n\nModel outputs and tables are shared under CC BY 4.0. The black bear map is shown on this page but not offered as a file, because most of the bear records behind it are licensed for non-commercial use only (CC BY-NC). Climate layers are not offered; they are available from WorldClim.\nData: Bigfoot Field Researchers Organization (reports); GBIF.org (black bear and mammal records); WorldClim 2.1 (climate and elevation). Basemap: Esri."
+  },
+  {
+    "objectID": "observer-bias.html#a-passive-surveillance-system",
+    "href": "observer-bias.html#a-passive-surveillance-system",
+    "title": "Observer bias",
+    "section": "A passive surveillance system",
+    "text": "A passive surveillance system\nThe Bigfoot Field Researchers Organization (BFRO) grades each report by how likely it is to be a misinterpretation, not by how credible the witness is (BFRO classification). The grades can be compared with how public health surveillance grades cases by certainty.\n\n\n\n\n\n\n\n\n\nBFRO class\nBFRO’s criteria (paraphrased)\nClosest surveillance analogue\nIncluded\n\n\n\n\nA\nA clear sighting where misidentifying another animal can be ruled out with more confidence; also well-documented footprints\nConfirmed case\nYes\n\n\nB\nA distant, poorly lit, or partial sighting, or sounds only\nProbable or possible case\nYes\n\n\nC\nSecond-hand or third-hand accounts, or untraceable sources\nUnverified report (excluded)\nNo\n\n\n\nAs in most passive surveillance, ascertainment depends on people noticing something, deciding it is worth reporting, and knowing where to report it. Each of those steps can vary between places and over time, which introduces ascertainment bias."
+  },
+  {
+    "objectID": "observer-bias.html#reporting-rates-by-region",
+    "href": "observer-bias.html#reporting-rates-by-region",
+    "title": "Observer bias",
+    "section": "Reporting rates by region",
+    "text": "Reporting rates by region\nTo compare regions, report counts are divided by a measure of sampling effort: the number of 5-minute grid cells (about 6 by 9 km in BC) where people have recorded wild mammals on GBIF, mostly through iNaturalist. This is the same measure the corrected model uses for its background.\n\n\n\n\n\n\n\n\nFigure 1: Class A and B reports from 1970 to 2025 per 100 grid cells with wildlife records.\n\n\n\n\n\nPer cell with wildlife records, Sasquatch reports were 13.0 times as common in Washington as in British Columbia, rate ratio 13.0 (95% CI 10.3 to 16.3), and 3.9 times as common in Oregon, 3.9 (95% CI 3.1 to 5.1). Using the number of wildlife records instead of cells as the denominator gives a Washington to BC rate ratio of 8.3 (95% CI 6.6 to 10.4). Counting only the reports used in the model (one per cell) gives similar results.\n\n\n\n\nTable 1: Reporting rate ratios compared with British Columbia. 95% confidence intervals are Wald intervals on the log scale, with the denominators treated as fixed.\n\n\n\n\n\n\n\n\n\n\n\n\n\nReports counted\nComparison\nDenominator\nRate ratio\n95% CI\n\n\n\n\nAll Class A and B reports, 1970 to 2025\nOR vs BC\nCells with wildlife records\n3.94\n3.06 to 5.08\n\n\nAll Class A and B reports, 1970 to 2025\nWA vs BC\nCells with wildlife records\n12.97\n10.33 to 16.28\n\n\nAll Class A and B reports, 1970 to 2025\nOR vs BC\nWildlife records\n4.01\n3.11 to 5.17\n\n\nAll Class A and B reports, 1970 to 2025\nWA vs BC\nWildlife records\n8.30\n6.61 to 10.41\n\n\nModel presences (one per 5’ cell)\nOR vs BC\nCells with wildlife records\n5.18\n3.82 to 7.01\n\n\nModel presences (one per 5’ cell)\nWA vs BC\nCells with wildlife records\n14.37\n10.86 to 19.01\n\n\nModel presences (one per 5’ cell)\nOR vs BC\nWildlife records\n5.26\n3.89 to 7.13\n\n\nModel presences (one per 5’ cell)\nWA vs BC\nWildlife records\n9.19\n6.95 to 12.16\n\n\n\n\n\n\n\n\nThe climate does not change abruptly at the border, and the suitability maps change gradually across it. The reporting rate changes sharply. The corrected model accounts for spatial variation in sampling effort, but not for differences in reporting propensity. That difference is large enough that the BC map depends on including BC’s own reports: a model trained only on Washington and Oregon reports showed poor transferability to BC (AUC 0.60 on the BC reports; see Methods)."
+  },
+  {
+    "objectID": "observer-bias.html#reports-over-time",
+    "href": "observer-bias.html#reports-over-time",
+    "title": "Observer bias",
+    "section": "Reports over time",
+    "text": "Reports over time\n\n\n\n\n\n\n\n\nFigure 2: Sasquatch reports (top) and GBIF wildlife records (bottom) per year in BC, Washington, and Oregon, 1970 to 2025.\n\n\n\n\n\nReports averaged about 9 a year in 1970 to 1989, 39 a year in 2000 to 2006 (the peak was 2004, with 49), and about 9 a year in 2015 to 2025. Wildlife recording followed a different path: 88% of the GBIF mammal records in the study area date from 2015 onward, rising from 743 in 2010 to 40,788 in 2025. There are more wildlife records than at any time in the record, and fewer Sasquatch reports. Changes in BFRO’s own activity and profile over time may influence the report curve but are not measured here."
+  },
+  {
+    "objectID": "observer-bias.html#seasonality",
+    "href": "observer-bias.html#seasonality",
+    "title": "Observer bias",
+    "section": "Seasonality",
+    "text": "Seasonality\n\n\n\n\n\n\n\n\nFigure 3: Share of reports and of wildlife records in each month.\n\n\n\n\n\nReports are concentrated from July to October, at 13 to 14% of the year’s total in each month. Wildlife recording peaks earlier, from June to August. The largest difference is in October: 13% of reports against 7% of wildlife records. Autumn hunting seasons put people in the backcountry who are unlikely to use wildlife recording apps, which is one possible explanation; it is not tested here. BFRO reports often give only a season or a year, and it is not documented how the map file assigns a month in those cases, so the monthly pattern should be read with care."
+  },
+  {
+    "objectID": "observer-bias.html#what-the-correction-does-and-does-not-fix",
+    "href": "observer-bias.html#what-the-correction-does-and-does-not-fix",
+    "title": "Observer bias",
+    "section": "What the correction does and does not fix",
+    "text": "What the correction does and does not fix\n\nSampling effort (where people look): corrected, as far as wildlife recording reflects it. The corrected model compares reports with places where people record wildlife, not with the whole landscape.\nReporting propensity (who reports, and to whom): not corrected. A report needs a witness who knows of BFRO and decides to submit. The difference between Washington and BC is consistent with large differences at this step.\nMisclassification (what was seen): not addressed by any model. Class A and B describe the conditions of a sighting, not the identity of what was seen."
   }
 ]

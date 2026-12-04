@@ -3,4 +3,134 @@ title: "Observer bias"
 subtitle: "Where reports come from, and who makes them"
 ---
 
-In progress.
+```{r}
+#| label: setup
+library(dplyr)
+library(readr)
+library(ggplot2)
+source("R/theme_eb.R")
+eb_use("bc-sasquatch")
+
+moss  <- eb_accent(1)   # main
+blaze <- eb_accent(2)   # pop
+ink   <- eb_col$ink
+
+rates <- read_csv("data/observer_bias/rates_by_region.csv", show_col_types = FALSE)
+rr    <- read_csv("data/observer_bias/rate_ratios.csv", show_col_types = FALSE)
+yr    <- read_csv("data/observer_bias/per_year.csv", show_col_types = FALSE)
+mo    <- read_csv("data/observer_bias/per_month.csv", show_col_types = FALSE)
+
+main_counting <- "All Class A and B reports, 1970 to 2025"
+r_main <- filter(rates, counting == main_counting)
+rr_main <- filter(rr, counting == main_counting, denominator == "per_100_cells")
+rr_wa <- filter(rr_main, comparison == "WA vs BC")
+rr_or <- filter(rr_main, comparison == "OR vs BC")
+rr_wa_rec <- filter(rr, counting == main_counting, denominator == "per_10k_records", comparison == "WA vs BC")
+fmt_rr <- function(d) sprintf("%.1f (95%% CI %.1f to %.1f)", d$rr, d$lower, d$upper)
+```
+
+Species distribution models assume that occurrence records reflect where a species lives. In practice they also reflect sampling effort (where people look) and reporting propensity (whether people who see something report it). Sasquatch reports are a clear case: the records are collected by a volunteer organization, from people who chose to submit them. This page treats the reports as a passive surveillance system and asks how much of their spatial and temporal pattern follows sampling effort.
+
+## A passive surveillance system
+
+The Bigfoot Field Researchers Organization (BFRO) grades each report by how likely it is to be a misinterpretation, not by how credible the witness is ([BFRO classification](https://www.bfro.net/gdb/classify.asp)). The grades can be compared with how public health surveillance grades cases by certainty.
+
+| BFRO class | BFRO's criteria (paraphrased) | Closest surveillance analogue | Included |
+|---|---|---|---|
+| A | A clear sighting where misidentifying another animal can be ruled out with more confidence; also well-documented footprints | Confirmed case | Yes |
+| B | A distant, poorly lit, or partial sighting, or sounds only | Probable or possible case | Yes |
+| C | Second-hand or third-hand accounts, or untraceable sources | Unverified report (excluded) | No |
+
+As in most passive surveillance, ascertainment depends on people noticing something, deciding it is worth reporting, and knowing where to report it. Each of those steps can vary between places and over time, which introduces ascertainment bias.
+
+## Reporting rates by region
+
+To compare regions, report counts are divided by a measure of sampling effort: the number of 5-minute grid cells (about 6 by 9 km in BC) where people have recorded wild mammals on GBIF, mostly through iNaturalist. This is the same measure the corrected model uses for its background.
+
+```{r}
+#| label: fig-rates
+#| fig-cap: "Class A and B reports from 1970 to 2025 per 100 grid cells with wildlife records."
+#| fig-alt: "Bar chart. Sasquatch reports per 100 cells with wildlife records: British Columbia 2.0, Oregon 8.0, Washington 26.3."
+#| fig-width: 7
+#| fig-height: 3.2
+plot_rates <- r_main |>
+  mutate(region = factor(region, c("BC", "OR", "WA"),
+                         c("British Columbia", "Oregon", "Washington")))
+ggplot(plot_rates, aes(per_100_cells, region)) +
+  geom_col(fill = moss, colour = ink, linewidth = 0.4, width = 0.62) +
+  geom_text(aes(label = sprintf("%.1f", per_100_cells)), hjust = -0.25, size = 4) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.12))) +
+  labs(x = "Reports per 100 cells with wildlife records", y = NULL,
+       caption = "Reports: BFRO, Class A and B, 1970 to 2025. Wildlife records: GBIF.org (2026), doi:10.15468/dl.248szf.") +
+  theme_eb(grid = "x")
+```
+
+Per cell with wildlife records, Sasquatch reports were `r sprintf("%.1f", rr_wa$rr)` times as common in Washington as in British Columbia, rate ratio `r fmt_rr(rr_wa)`, and `r sprintf("%.1f", rr_or$rr)` times as common in Oregon, `r fmt_rr(rr_or)`. Using the number of wildlife records instead of cells as the denominator gives a Washington to BC rate ratio of `r fmt_rr(rr_wa_rec)`. Counting only the reports used in the model (one per cell) gives similar results.
+
+```{r}
+#| label: tbl-rr
+#| tbl-cap: "Reporting rate ratios compared with British Columbia. 95% confidence intervals are Wald intervals on the log scale, with the denominators treated as fixed."
+rr |>
+  transmute(`Reports counted` = counting, Comparison = comparison,
+            Denominator = recode(denominator, per_100_cells = "Cells with wildlife records",
+                                 per_10k_records = "Wildlife records"),
+            `Rate ratio` = sprintf("%.2f", rr),
+            `95% CI` = sprintf("%.2f to %.2f", lower, upper)) |>
+  knitr::kable()
+```
+
+The climate does not change abruptly at the border, and the suitability maps change gradually across it. The reporting rate changes sharply. The corrected model accounts for spatial variation in sampling effort, but not for differences in reporting propensity. That difference is large enough that the BC map depends on including BC's own reports: a model trained only on Washington and Oregon reports showed poor transferability to BC (AUC 0.60 on the BC reports; see [Methods](methods.qmd)).
+
+## Reports over time
+
+```{r}
+#| label: fig-years
+#| fig-cap: "Sasquatch reports (top) and GBIF wildlife records (bottom) per year in BC, Washington, and Oregon, 1970 to 2025."
+#| fig-alt: "Two stacked bar charts by year. Sasquatch reports rise to a peak of 49 in 2004 and fall to an average of about 9 a year from 2015. Wildlife records are near zero before 2010 and rise steeply to about 41,000 in 2025."
+#| fig-width: 8
+#| fig-height: 5
+long <- bind_rows(
+  transmute(yr, year, value = reports, panel = "Sasquatch reports (BFRO, Class A and B)"),
+  transmute(yr, year, value = wildlife_records, panel = "Wildlife records (GBIF mammals)")
+)
+ggplot(long, aes(year, value, fill = panel)) +
+  geom_col(colour = ink, linewidth = 0.15, width = 0.85) +
+  facet_wrap(~ panel, ncol = 1, scales = "free_y") +
+  scale_fill_manual(values = c(moss, blaze), guide = "none") +
+  scale_y_continuous(labels = scales::label_comma()) +
+  scale_x_continuous(breaks = seq(1970, 2025, 10)) +
+  labs(x = NULL, y = NULL,
+       caption = "Reports: BFRO. Wildlife records: GBIF.org (2026), doi:10.15468/dl.248szf. Recent BFRO years may be incomplete if reports are posted after a delay.") +
+  theme_eb(grid = "y")
+```
+
+Reports averaged about 9 a year in 1970 to 1989, 39 a year in 2000 to 2006 (the peak was 2004, with 49), and about 9 a year in 2015 to 2025. Wildlife recording followed a different path: 88% of the GBIF mammal records in the study area date from 2015 onward, rising from 743 in 2010 to 40,788 in 2025. There are more wildlife records than at any time in the record, and fewer Sasquatch reports. Changes in BFRO's own activity and profile over time may influence the report curve but are not measured here.
+
+## Seasonality
+
+```{r}
+#| label: fig-months
+#| fig-cap: "Share of reports and of wildlife records in each month."
+#| fig-alt: "Paired bar chart by month. Reports peak from July to October at 13 to 14 percent per month. Wildlife records peak from June to August. In October, reports are 13 percent of the total and wildlife records 7 percent."
+#| fig-width: 8
+#| fig-height: 3.6
+mo_long <- bind_rows(
+  transmute(mo, month, share = report_share, series = "Sasquatch reports"),
+  transmute(mo, month, share = wildlife_share, series = "Wildlife records")
+) |> mutate(month = factor(month.abb[month], month.abb))
+ggplot(mo_long, aes(month, share, fill = series)) +
+  geom_col(position = position_dodge(width = 0.8), width = 0.75, colour = ink, linewidth = 0.3) +
+  scale_fill_manual(values = c(moss, blaze), name = NULL) +
+  scale_y_continuous(labels = scales::label_percent(accuracy = 1)) +
+  labs(x = NULL, y = "Share of the year's total",
+       caption = "Months for reports are taken from the date stamps in BFRO's map file.") +
+  theme_eb(grid = "y")
+```
+
+Reports are concentrated from July to October, at 13 to 14% of the year's total in each month. Wildlife recording peaks earlier, from June to August. The largest difference is in October: `r round(100 * mo$report_share[mo$month == 10])`% of reports against `r round(100 * mo$wildlife_share[mo$month == 10])`% of wildlife records. Autumn hunting seasons put people in the backcountry who are unlikely to use wildlife recording apps, which is one possible explanation; it is not tested here. BFRO reports often give only a season or a year, and it is not documented how the map file assigns a month in those cases, so the monthly pattern should be read with care.
+
+## What the correction does and does not fix
+
+- **Sampling effort (where people look):** corrected, as far as wildlife recording reflects it. The corrected model compares reports with places where people record wildlife, not with the whole landscape.
+- **Reporting propensity (who reports, and to whom):** not corrected. A report needs a witness who knows of BFRO and decides to submit. The difference between Washington and BC is consistent with large differences at this step.
+- **Misclassification (what was seen):** not addressed by any model. Class A and B describe the conditions of a sighting, not the identity of what was seen.
