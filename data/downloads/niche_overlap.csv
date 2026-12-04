@@ -1,0 +1,11 @@
+measure,value
+Geographic D (study area),0.554
+Geographic I (study area),0.849
+Geographic D (BC),0.598
+Geographic I (BC),0.867
+Environmental D,0.589
+Environmental I,0.813
+Equivalency test p (D lower than expected),0.001
+Similarity test p (D higher than expected),0.039
+Similarity test: mean simulated D,0.18
+Equivalency test: mean simulated D,0.833

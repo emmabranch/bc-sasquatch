@@ -14,6 +14,7 @@ project:
     - images/motif.svg
     - data/*.csv
     - data/map/*.json
+    - data/downloads/*
     - js/*.js
 
 website:

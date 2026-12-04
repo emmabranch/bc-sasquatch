@@ -173,3 +173,13 @@ Niche overlap, Sasquatch (main model) vs black bear:
   elevation, axis 2 mainly summer precipitation vs summer warmth
   (bio18 vs bio10). Recompute as correlations for any figure. D values
   are unaffected (uniform scaling of both axes).
+
+## Downloads (2026-12-03)
+
+- Offered: corrected and uncorrected Sasquatch suitability (GeoTIFF, 0 to
+  100), reports per year and per coarse grid square (CSV), niche overlap
+  table, README with citations. Licence for these outputs: CC BY 4.0.
+- Not offered: black bear map (most records CC BY-NC; shown on site only),
+  WorldClim layers (no licence stated on the WorldClim site).
+- Map readout still shows WorldClim climate values per cell (verify that
+  displaying derived values is acceptable).

@@ -11,5 +11,5 @@
     "waor": "fc.LQH_rm.0.5"
   },
   "report_grid": "0.5 degrees latitude by 0.75 degrees longitude",
-  "sources": ["Sasquatch reports: Bigfoot Field Researchers Organization (bfro.net)", "Black bear and mammal records: GBIF.org, doi:10.15468/dl.8b6be6 and the mammal download in notes/gbif-mammal-citation.txt", "Climate and elevation: WorldClim 2.1 (Fick and Hijmans 2017)", "Boundaries: Natural Earth"]
+  "sources": ["Sasquatch reports: Bigfoot Field Researchers Organization (bfro.net)", "Black bear records: GBIF.org (03 December 2026) GBIF Occurrence Download https://doi.org/10.15468/dl.8b6be6", "Mammal records (wildlife recording effort): GBIF.org (03 December 2026) GBIF Occurrence Download https://doi.org/10.15468/dl.248szf", "Climate and elevation: WorldClim 2.1 (Fick and Hijmans 2017)", "Boundaries: Natural Earth"]
 }
