@@ -183,3 +183,13 @@ Niche overlap, Sasquatch (main model) vs black bear:
   WorldClim layers (no licence stated on the WorldClim site).
 - Map readout still shows WorldClim climate values per cell (verify that
   displaying derived values is acceptable).
+
+## Licence check (2026-12-03)
+
+- Both GBIF downloads carry CC BY-NC 4.0 (checked via the GBIF download API).
+  Outputs (downloads, figures, tables) relicensed from CC BY 4.0 to
+  CC BY-NC 4.0. Use is non-commercial in good faith (free personal
+  portfolio); do not reuse in paid work without checking (verify if needed).
+- WorldClim terms: no redistribution without permission. Removed the six
+  climate and elevation fields from grid.json (and from 13_map_data.R) and the
+  climate sentence from the map readout. Maps made from the data stay.

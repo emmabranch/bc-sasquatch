@@ -80,7 +80,7 @@ Full details are on the [Methods](methods.qmd) page.
 
 **Using the material**
 
-- Maps, figures, and data on this site are free to reuse with credit under CC BY 4.0. See [Download](map.qmd#download) for files.
+- Maps, figures, and data on this site are free to reuse with credit for non-commercial purposes under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). See [Download](map.qmd#download) for files.
 - Suggested credit: Emma Branch, *Where would Sasquatch live?* (2026), emmabranch.github.io/bc-sasquatch.
 - Report data come from the Bigfoot Field Researchers Organization (BFRO), which is not affiliated with this project.
 - Questions: via [Source to Sea Data](https://sourcetoseadata.ca/).

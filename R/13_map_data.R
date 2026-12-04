@@ -111,13 +111,10 @@ grid <- list(
   bear   = pct(cells$bear),
   waor   = pct(cells$waor),
   agree  = cells$agree,
-  effort = as.integer(cells$effort),
-  t_warm = round(cells$bio10, 1),   # mean temperature of warmest quarter (C)
-  t_cold = round(cells$bio6, 1),    # min temperature of coldest month (C)
-  p_year = as.integer(round(cells$bio12)),  # annual precipitation (mm)
-  p_summ = as.integer(round(cells$bio18)),  # precipitation of warmest quarter (mm)
-  p_seas = as.integer(round(cells$bio15)),  # precipitation seasonality (CV, %)
-  elev   = as.integer(round(cells$elev))    # elevation (m)
+  effort = as.integer(cells$effort)
+  # Climate and elevation values are deliberately NOT written here. WorldClim's
+  # terms do not allow redistribution without permission, and grid.json is a
+  # public file. Maps made from the data are allowed. (Decided 2026-12-03.)
 )
 write_json(grid, file.path(out_dir, "grid.json"), auto_unbox = TRUE, digits = NA)
 

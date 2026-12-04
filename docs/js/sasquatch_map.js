@@ -178,7 +178,6 @@
 
   const panel = document.getElementById("sasq-readout");
   const bar = v => `<span class="sq-bar"><span style="width:${v}%"></span></span>`;
-  const fmtTemp = t => (t < 0 ? "−" : "") + Math.abs(t).toFixed(1) + " °C";
 
   function showCell(i, latlng) {
     if (i < 0) {
@@ -196,9 +195,6 @@
         <tbody>${rows}</tbody></table>
       <p class="sq-agree"><span class="sq-swatch" style="background:${AGREE[grid.agree[i]].colour}"></span>
         ${AGREE[grid.agree[i]].label}</p>
-      <p class="sq-climate">Warmest quarter averages ${fmtTemp(grid.t_warm[i])}; the coldest month's
-        minimum is ${fmtTemp(grid.t_cold[i])}. Precipitation is ${grid.p_year[i].toLocaleString()} mm a year,
-        ${grid.p_summ[i].toLocaleString()} mm of it in the warmest quarter. Elevation ${grid.elev[i].toLocaleString()} m.</p>
       <p class="sq-effort">${effort === 0 ? "No" : effort.toLocaleString()} wildlife observation${effort === 1 ? "" : "s"}
         recorded in this cell (GBIF mammal records).</p>`;
   }

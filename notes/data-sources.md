@@ -94,14 +94,19 @@ marked (verify).
 
 ## 3. Black bear occurrences (to check in a later step)
 
-- GBIF (licence per dataset; CC0, CC BY, or CC BY-NC) (verify)
+- GBIF (licence per dataset; CC0, CC BY, or CC BY-NC). Checked 2026-12-03:
+  both downloads (10.15468/dl.8b6be6 and 10.15468/dl.248szf) carry
+  CC BY-NC 4.0 overall, so derived outputs are shared under CC BY-NC 4.0.
 - iNaturalist research-grade via GBIF (verify)
 
 ## 4. Environmental layers (to check in a later step)
 
 - WorldClim 2.1 bioclim: 1970-2000 averages; resolutions 30 s, 2.5 min,
-  5 min, 10 min. Website states no licence, only a copyright notice
-  (verify licence before redistributing any layer; using it in analysis
+  5 min, 10 min. Checked 2026-12-03: worldclim.org/about.html now states the data are
+  free for academic and non-commercial use; redistribution or commercial
+  use needs prior permission; maps for publication are allowed. So no
+  WorldClim values are published (removed from grid.json and the map
+  readout). (Earlier note: no licence stated; using it in analysis
   with citation is standard). Cite Fick and Hijmans (2017), International
   Journal of Climatology 37(12): 4302-4315.
 - Elevation: CDED or MRDEM (verify; Open Government Licence - Canada)

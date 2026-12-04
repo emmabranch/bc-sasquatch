@@ -10,7 +10,10 @@
 #     overlap results, and the citations.
 #   - Do NOT offer the black bear map as a file: most bear records are
 #     CC BY-NC. It is shown on the site only.
-#   - Do NOT offer WorldClim layers: the WorldClim site states no licence.
+#   - Do NOT offer WorldClim layers: WorldClim's terms do not allow
+#     redistribution without permission (worldclim.org/about.html).
+#   - Licence for outputs: CC BY-NC 4.0. Both GBIF downloads (bear and
+#     target-group mammals) carry CC BY-NC, and the outputs derive from them.
 #   - No report coordinates anywhere: counts only, on a coarse grid.
 #
 # Output: data/downloads/ (published with the site)
@@ -99,7 +102,8 @@ writeLines(c(
   "  https://doi.org/10.1111/j.1365-2699.2009.02152.x",
   "",
   "LICENCE",
-  "Model outputs and summary tables in this folder: CC BY 4.0 (credit Emma Branch).",
+  "Model outputs and summary tables in this folder: CC BY-NC 4.0 (credit Emma Branch).",
+  "They are derived from GBIF records licensed CC BY-NC, so non-commercial terms apply.",
   "Underlying data remain under their providers' terms (see sources above)."
 ), file.path(out, "README.txt"))
 

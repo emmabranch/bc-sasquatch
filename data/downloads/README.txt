@@ -40,5 +40,6 @@ Precedent: Lozier, J.D., Aniello, P. and Hickerson, M.J. (2009). Predicting the
   https://doi.org/10.1111/j.1365-2699.2009.02152.x
 
 LICENCE
-Model outputs and summary tables in this folder: CC BY 4.0 (credit Emma Branch).
+Model outputs and summary tables in this folder: CC BY-NC 4.0 (credit Emma Branch).
+They are derived from GBIF records licensed CC BY-NC, so non-commercial terms apply.
 Underlying data remain under their providers' terms (see sources above).
