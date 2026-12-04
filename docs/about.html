@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d5445c84ace4a83855c3205cf8e66339.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-65289daa651f61c9e9440f005af92e5e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-d5445c84ace4a83855c3205cf8e66339.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dcfb8c06451ac13e381e92822d706811.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-57623a744e98a88cf9c729a8a53e74cf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dcfb8c06451ac13e381e92822d706811.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -170,9 +170,46 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>In progress.</p>
+<section id="why-model-sasquatch" class="level2">
+<h2 class="anchored" data-anchor-id="why-model-sasquatch">Why model Sasquatch?</h2>
+<p>Species distribution models are used to map habitat for species at risk, plan protected areas, and project the effects of climate change. Most of them are built from presence-only records: museum specimens, survey data, and, increasingly, observations shared by the public through platforms such as iNaturalist. The models are only as good as those records.</p>
+<p>In 2009, Lozier, Aniello, and Hickerson made this point by modelling Sasquatch. Using reports from the Bigfoot Field Researchers Organization (BFRO), they produced a well-performing model of Sasquatch habitat in western North America and found its niche indistinguishable from that of the American black bear. They described the paper as a tongue-in-cheek response to the rapid growth of niche modelling, and their aim was serious: to show how convincing a model can be when its occurrence records are questionable.</p>
+<p>This project repeats the exercise for British Columbia with current data and methods, and adds what has become standard practice since 2009: spatially blocked cross-validation, a correction for sampling effort, sensitivity analyses, and an explicit look at who makes the reports. The species is unusual. The methods, and the problems they expose, are the same as for any species.</p>
+</section>
+<section id="why-data-quality-matters" class="level2">
+<h2 class="anchored" data-anchor-id="why-data-quality-matters">Why data quality matters</h2>
+<p>The issues on this site are the ones that affect real species distribution models and public health surveillance alike.</p>
+<ul>
+<li><strong>Sampling effort.</strong> Records cluster where people go: near roads, towns, and trails. A model can mistake access for habitat. See <a href="./observer-bias.html">Observer bias</a>.</li>
+<li><strong>Reporting propensity.</strong> Whether a sighting becomes a record depends on who sees it and whether they know where to report it. Reporting rates for Sasquatch differ by a factor of 13 between Washington and British Columbia.</li>
+<li><strong>Misidentification.</strong> A record is only as reliable as the identification behind it. BFRO grades reports by the conditions of the sighting, and Lozier et al.&nbsp;suggested that many reports are of black bears. See <a href="./sasquatch-or-bear.html">Sasquatch or bear?</a>.</li>
+<li><strong>Positional uncertainty.</strong> Many records are located to within kilometres, not metres, which limits the resolution a model can support.</li>
+<li><strong>Good statistics are not good data.</strong> The uncorrected model has a validation AUC of 0.88. Performance statistics measure how well a model reproduces its records, not whether the records are right.</li>
+</ul>
+</section>
+<section id="the-name-sasquatch" class="level2">
+<h2 class="anchored" data-anchor-id="the-name-sasquatch">The name Sasquatch</h2>
+<p>The word Sasquatch comes from Halq’eméylem (Upriver Halkomelem), the language of the Sts’ailes and Stó:lō peoples of the Fraser Valley. The Sts’ailes, a Coast Salish First Nation on the Harrison River, write it Sa:sq’ets, and describe Sa:sq’ets as the primary caretaker who watches over the land. A stylized Sasquatch is the Sts’ailes Nation’s logo and appears on its flag. The word entered English through J. W. Burns, a teacher at the Chehalis reserve (now Sts’ailes) in the 1920s and 1930s, whose collection of accounts was published in <em>Maclean’s</em> magazine on 1 April 1929.</p>
+<p>Sa:sq’ets is part of the living culture of the Sts’ailes and other Halq’eméylem-speaking peoples. This project is about data and modelling: its subject is the BFRO reports and what statistical models do with them. It makes no claims about Sa:sq’ets, and it is not a commentary on Indigenous knowledge or culture.</p>
+<p>This project was made on the territories of the Coast Salish peoples, including the kʷikʷəƛ̓əm (Kwikwetlem) First Nation.</p>
+</section>
+<section id="about-the-author" class="level2">
+<h2 class="anchored" data-anchor-id="about-the-author">About the author</h2>
+<p>Emma Branch is an epidemiologist and PhD candidate in Population and Public Health at the University of British Columbia. This is a personal project, made with open data. More projects: <a href="https://emmabranch.github.io/">emmabranch.github.io</a>.</p>
+<p>This site is not affiliated with or endorsed by the Bigfoot Field Researchers Organization. Report data are used with credit to BFRO; report text and witness details are not reproduced.</p>
+</section>
+<section id="sources" class="level2">
+<h2 class="anchored" data-anchor-id="sources">Sources</h2>
+<ul>
+<li>Lozier, J. D., Aniello, P., and Hickerson, M. J. (2009). Predicting the distribution of Sasquatch in western North America: anything goes with ecological niche modelling. <em>Journal of Biogeography</em> 36(9): 1623-1627. <a href="https://doi.org/10.1111/j.1365-2699.2009.02152.x" class="uri">https://doi.org/10.1111/j.1365-2699.2009.02152.x</a></li>
+<li>Sts’ailes. We are Sts’ailes. <a href="https://stsailes.com/we-are-stsailes" class="uri">https://stsailes.com/we-are-stsailes</a></li>
+<li>Sasquatch Crossing Eco Lodge (Sts’ailes). History. <a href="https://sasquatchcrossing.ca/history" class="uri">https://sasquatchcrossing.ca/history</a></li>
+<li>The Canadian Encyclopedia. Sasquatch. <a href="https://thecanadianencyclopedia.ca/en/article/sasquatch" class="uri">https://thecanadianencyclopedia.ca/en/article/sasquatch</a></li>
+<li>Burns, J. W. (1929). Introducing B.C.’s hairy giants. <em>Maclean’s</em>, 1 April 1929.</li>
+</ul>
 
 
+</section>
 
 </main> <!-- /main -->
 <!-- Shared portfolio footer. Master copy: /Users/ecox/projects/_brand-kit/footer.html -->

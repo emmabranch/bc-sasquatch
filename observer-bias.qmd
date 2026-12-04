@@ -41,6 +41,8 @@ The Bigfoot Field Researchers Organization (BFRO) grades each report by how like
 | B | A distant, poorly lit, or partial sighting, or sounds only | Probable or possible case | Yes |
 | C | Second-hand or third-hand accounts, or untraceable sources | Unverified report (excluded) | No |
 
+Classes are as assigned by BFRO. The surveillance terms describe how confident the report is, by analogy with case definitions; "confirmed" refers to the report class, not to evidence that the animal exists.
+
 As in most passive surveillance, ascertainment depends on people noticing something, deciding it is worth reporting, and knowing where to report it. Each of those steps can vary between places and over time, which introduces ascertainment bias.
 
 ## Reporting rates by region
