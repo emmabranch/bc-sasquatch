@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c85944d0e7af7e36c7c055579ee7bde8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-9031561cc48ba222d4deeac917843a38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-c85944d0e7af7e36c7c055579ee7bde8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dcfb8c06451ac13e381e92822d706811.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-57623a744e98a88cf9c729a8a53e74cf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dcfb8c06451ac13e381e92822d706811.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -170,9 +170,152 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>In progress.</p>
+<p>Lozier, Aniello, and Hickerson (2009) modelled BFRO Sasquatch reports from Washington, Oregon, and California, compared the result with a model for the American black bear (<em>Ursus americanus</em>), and found no significant niche differentiation between the two. They suggested that many reports may be of black bears. This page asks the same question for British Columbia, Washington, and Oregon, with current data, a correction for sampling effort, and two ways of measuring overlap.</p>
+<p>Both models were fitted the same way, with the same six predictors and the same target-group background (places where people record wild mammals). The black bear model uses 2,609 GBIF records, mostly research-grade iNaturalist observations.</p>
+<section id="overlap-on-the-map" class="level2">
+<h2 class="anchored" data-anchor-id="overlap-on-the-map">Overlap on the map</h2>
+<p>Schoener’s <em>D</em> and Warren’s <em>I</em> compare two suitability maps after each is rescaled to sum to one. Both run from 0 (no overlap) to 1 (identical maps).</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>Schoener’s <em>D</em></th>
+<th>Warren’s <em>I</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BC, Washington, and Oregon</td>
+<td>0.554</td>
+<td>0.849</td>
+</tr>
+<tr class="even">
+<td>British Columbia</td>
+<td>0.598</td>
+<td>0.867</td>
+</tr>
+</tbody>
+</table>
+<p>In British Columbia, 2,455 of the 2,475 grid cells rated suitable for Sasquatch are also rated suitable for the black bear, using each model’s 10th-percentile training presence threshold. The bear model rates most of the rest of the province as suitable too. The <a href="./map.html">Map</a> page shows this as the “Sasquatch vs bear” layer. The <em>I</em> value for the study area, 0.849, is the same to three decimal places as the value Lozier et al.&nbsp;reported in 2009. This is a coincidence: the data, region, and methods all differ.</p>
+</section>
+<section id="overlap-in-climate-space" class="level2">
+<h2 class="anchored" data-anchor-id="overlap-in-climate-space">Overlap in climate space</h2>
+<p>A map can show overlap simply because two species share a region. The second approach (Broennimann et al.&nbsp;2012) compares the two niches in environmental space instead. The six predictors are reduced to two axes by principal component analysis, calibrated on the background cells. Axis 1 explains 44.8% of the variation and mainly reflects winter minimum temperature (r = -0.88) and elevation (r = 0.82). Axis 2 explains 33.3% and mainly reflects summer precipitation (r = 0.91) and summer warmth (r = -0.82). Each species’ records are then smoothed into a density on these axes and divided by how common each set of conditions is among the background cells.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-espace" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Scatter-like density plot on two principal component axes. A grey area shows available conditions. The black bear density covers most of it. The Sasquatch density is smaller and sits inside part of the bear's range.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-espace-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="sasquatch-or-bear_files/figure-html/fig-espace-1.png" class="img-fluid figure-img" alt="Scatter-like density plot on two principal component axes. A grey area shows available conditions. The black bear density covers most of it. The Sasquatch density is smaller and sits inside part of the bear's range." width="720">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-espace-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Sasquatch reports and black bear records in climate space. Filled shapes and lines enclose 50% and 90% of each density; grey shows the conditions available among background cells.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Schoener’s <em>D</em> in climate space is 0.589 (Warren’s <em>I</em> 0.813). The black bear density covers most of the conditions available. The Sasquatch density is narrower and lies within part of the bear’s.</p>
+</section>
+<section id="are-the-niches-the-same-or-just-similar" class="level2">
+<h2 class="anchored" data-anchor-id="are-the-niches-the-same-or-just-similar">Are the niches the same, or just similar?</h2>
+<p>Two randomization tests, 1,000 runs each, put the observed <em>D</em> in context.</p>
+<ul>
+<li><strong>Equivalency (identity) test:</strong> the species labels are shuffled among all records, keeping the sample sizes. If the two sets of records came from one niche, the observed <em>D</em> would fall within these values. The observed value was well below them: p = 0.001 (the smallest value possible with 1,000 randomizations). The niches are <strong>not equivalent</strong>.</li>
+<li><strong>Similarity (background) test:</strong> each species’ density is shifted at random within the available conditions. This asks whether the niches are more alike than the shared environment alone would produce. The observed <em>D</em> was higher than expected: p = 0.039. The niches are <strong>more similar than chance</strong>.</li>
+</ul>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-nulls" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two histograms. For the equivalency test, simulated D values cluster around 0.83, well above the observed 0.59. For the similarity test, simulated values cluster around 0.18, well below the observed 0.59.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-nulls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="sasquatch-or-bear_files/figure-html/fig-nulls-1.png" class="img-fluid figure-img" alt="Two histograms. For the equivalency test, simulated D values cluster around 0.83, well above the observed 0.59. For the similarity test, simulated values cluster around 0.18, well below the observed 0.59." width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nulls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Distributions of Schoener’s D from the two randomization tests (1,000 runs each). The black line is the observed D.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Taken together, Sasquatch reports and black bear records come from overlapping but measurably different climates: the reports cover a narrower set of conditions within the range where black bears are recorded.</p>
+</section>
+<section id="compared-with-2009" class="level2">
+<h2 class="anchored" data-anchor-id="compared-with-2009">Compared with 2009</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Lozier et al.&nbsp;(2009)</th>
+<th>This project</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Region</td>
+<td>Washington, Oregon, and California</td>
+<td>British Columbia, Washington, and Oregon</td>
+</tr>
+<tr class="even">
+<td>Sasquatch records</td>
+<td>551 sightings and sounds, 95 footprints, 1944 to 2005</td>
+<td>615 Class A and B reports from 1970 onward, one per 5’ cell</td>
+</tr>
+<tr class="odd">
+<td>Black bear records</td>
+<td>141 GBIF specimen records</td>
+<td>2,609 GBIF records, mostly iNaturalist</td>
+</tr>
+<tr class="even">
+<td>Predictors</td>
+<td>9 WorldClim bioclimatic variables, 5 arc-minutes</td>
+<td>5 WorldClim bioclimatic variables and elevation, 5 arc-minutes</td>
+</tr>
+<tr class="odd">
+<td>Background</td>
+<td>Not described</td>
+<td>Target-group background (wildlife recording)</td>
+</tr>
+<tr class="even">
+<td>Overlap measure</td>
+<td>Warren’s <em>I</em> in geographic space</td>
+<td><em>D</em> and <em>I</em> in geographic and climate space</td>
+</tr>
+<tr class="odd">
+<td>Identity test</td>
+<td>100 randomizations, geographic space</td>
+<td>1,000 randomizations, climate space</td>
+</tr>
+<tr class="even">
+<td>Result</td>
+<td>No significant niche differentiation</td>
+<td>Niches not equivalent, but more similar than chance</td>
+</tr>
+</tbody>
+</table>
+<p>The difference in the identity test result is most likely a matter of statistical power: with 615 and 2,609 records, small differences between two distributions become detectable, where they were not with smaller samples. The tests also differ in space (geographic vs climate) and in the number of randomizations. None of this changes the broad conclusion of 2009: the places where Sasquatch is reported are places where black bears live.</p>
+</section>
+<section id="what-this-does-and-does-not-show" class="level2">
+<h2 class="anchored" data-anchor-id="what-this-does-and-does-not-show">What this does and does not show</h2>
+<ul>
+<li>The models describe where reports and records were made, not where animals are. Both datasets are shaped by sampling effort, and the bear records come mainly from iNaturalist users.</li>
+<li>A shared niche is consistent with some reports being of black bears, as Lozier et al.&nbsp;suggested. It does not show what any individual witness saw.</li>
+<li>The niche difference is a difference in climate, and could equally reflect where Sasquatch reporters and wildlife recorders spend their time.</li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p>Broennimann, O. et al.&nbsp;(2012). Measuring ecological niche overlap from occurrence and spatial environmental data. <em>Global Ecology and Biogeography</em> 21(4): 481-497. <a href="https://doi.org/10.1111/j.1466-8238.2011.00698.x" class="uri">https://doi.org/10.1111/j.1466-8238.2011.00698.x</a></p>
+<p>Lozier, J. D., Aniello, P., and Hickerson, M. J. (2009). Predicting the distribution of Sasquatch in western North America: anything goes with ecological niche modelling. <em>Journal of Biogeography</em> 36(9): 1623-1627. <a href="https://doi.org/10.1111/j.1365-2699.2009.02152.x" class="uri">https://doi.org/10.1111/j.1365-2699.2009.02152.x</a></p>
+<p>Warren, D. L., Glor, R. E., and Turelli, M. (2008). Environmental niche equivalency versus conservatism: quantitative approaches to niche evolution. <em>Evolution</em> 62(11): 2868-2883.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <!-- Shared portfolio footer. Master copy: /Users/ecox/projects/_brand-kit/footer.html -->

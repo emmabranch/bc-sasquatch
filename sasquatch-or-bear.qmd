@@ -3,4 +3,144 @@ title: "Sasquatch or bear?"
 subtitle: "Niche overlap with the American black bear"
 ---
 
-In progress.
+```{r}
+#| label: setup
+library(dplyr)
+library(readr)
+library(tidyr)
+library(ggplot2)
+source("R/theme_eb.R")
+eb_use("bc-sasquatch")
+
+moss  <- eb_accent(1)
+blaze <- eb_accent(2)
+ink   <- eb_col$ink
+grey  <- eb_col$context
+
+ov    <- read_csv("data/overlap/overlap_summary.csv", show_col_types = FALSE)
+dens  <- read_csv("data/overlap/espace_density.csv", show_col_types = FALSE)
+nulls <- read_csv("data/overlap/null_D.csv", show_col_types = FALSE)
+load  <- read_csv("data/overlap/pca_loadings.csv", show_col_types = FALSE)
+pvar  <- read_csv("data/overlap/pca_variance.csv", col_names = c("axis", "pct"), show_col_types = FALSE)
+
+v <- function(m) ov$value[ov$measure == m]
+D_env <- v("Environmental D"); I_env <- v("Environmental I")
+p_eq  <- v("Equivalency test p (D lower than expected)")
+p_sim <- v("Similarity test p (D higher than expected)")
+f3 <- function(x) sprintf("%.3f", x)
+fp <- function(p) if (p <= 0.001) "p = 0.001 (the smallest value possible with 1,000 randomizations)" else sprintf("p = %.3f", p)
+
+# Plain-language names for the predictors
+var_names <- c(bio10 = "summer warmth", bio6 = "winter minimum temperature",
+               bio12 = "annual precipitation", bio18 = "summer precipitation",
+               bio15 = "precipitation seasonality", elev = "elevation")
+top_vars <- function(axis) {
+  load |> mutate(r = .data[[axis]]) |> arrange(desc(abs(r))) |> slice(1:2) |>
+    mutate(txt = sprintf("%s (r = %.2f)", var_names[variable], r)) |> pull(txt) |>
+    paste(collapse = " and ")
+}
+```
+
+Lozier, Aniello, and Hickerson (2009) modelled BFRO Sasquatch reports from Washington, Oregon, and California, compared the result with a model for the American black bear (*Ursus americanus*), and found no significant niche differentiation between the two. They suggested that many reports may be of black bears. This page asks the same question for British Columbia, Washington, and Oregon, with current data, a correction for sampling effort, and two ways of measuring overlap.
+
+Both models were fitted the same way, with the same six predictors and the same target-group background (places where people record wild mammals). The black bear model uses `r format(2609, big.mark = ",")` GBIF records, mostly research-grade iNaturalist observations.
+
+## Overlap on the map
+
+Schoener's *D* and Warren's *I* compare two suitability maps after each is rescaled to sum to one. Both run from 0 (no overlap) to 1 (identical maps).
+
+| Area | Schoener's *D* | Warren's *I* |
+|---|---|---|
+| BC, Washington, and Oregon | `r f3(v("Geographic D (study area)"))` | `r f3(v("Geographic I (study area)"))` |
+| British Columbia | `r f3(v("Geographic D (BC)"))` | `r f3(v("Geographic I (BC)"))` |
+
+In British Columbia, 2,455 of the 2,475 grid cells rated suitable for Sasquatch are also rated suitable for the black bear, using each model's 10th-percentile training presence threshold. The bear model rates most of the rest of the province as suitable too. The [Map](map.qmd) page shows this as the "Sasquatch vs bear" layer. The *I* value for the study area, `r f3(v("Geographic I (study area)"))`, is the same to three decimal places as the value Lozier et al. reported in 2009. This is a coincidence: the data, region, and methods all differ.
+
+## Overlap in climate space
+
+A map can show overlap simply because two species share a region. The second approach (Broennimann et al. 2012) compares the two niches in environmental space instead. The six predictors are reduced to two axes by principal component analysis, calibrated on the background cells. Axis 1 explains `r pvar$pct[1]`% of the variation and mainly reflects `r top_vars("axis1")`. Axis 2 explains `r pvar$pct[2]`% and mainly reflects `r top_vars("axis2")`. Each species' records are then smoothed into a density on these axes and divided by how common each set of conditions is among the background cells.
+
+```{r}
+#| label: fig-espace
+#| fig-cap: "Sasquatch reports and black bear records in climate space. Filled shapes and lines enclose 50% and 90% of each density; grey shows the conditions available among background cells."
+#| fig-alt: "Scatter-like density plot on two principal component axes. A grey area shows available conditions. The black bear density covers most of it. The Sasquatch density is smaller and sits inside part of the bear's range."
+#| fig-width: 7.5
+#| fig-height: 5.6
+# Density level enclosing a given share of the total (highest density region)
+hdr_level <- function(z, p) {
+  z <- sort(z[!is.na(z) & z > 0], decreasing = TRUE)
+  z[which(cumsum(z) / sum(z) >= p)[1]]
+}
+lv_s <- c(hdr_level(dens$sasquatch, 0.9), hdr_level(dens$sasquatch, 0.5))
+lv_b <- c(hdr_level(dens$bear, 0.9), hdr_level(dens$bear, 0.5))
+
+ggplot(dens, aes(pc1, pc2)) +
+  geom_raster(data = filter(dens, background > 0), fill = grey, alpha = 0.55) +
+  geom_contour_filled(aes(z = sasquatch), breaks = c(lv_s, Inf), alpha = 0.85) +
+  scale_fill_manual(values = c("#8DBF3A", moss), guide = "none") +
+  geom_contour(aes(z = sasquatch), breaks = lv_s, colour = ink, linewidth = 0.4) +
+  geom_contour(aes(z = bear), breaks = lv_b, colour = blaze, linewidth = 1.1) +
+  annotate("label", x = -Inf, y = Inf, hjust = -0.05, vjust = 1.2, size = 3.4,
+           label = "Green: Sasquatch reports\nOrange lines: black bear records\nGrey: available conditions",
+           fill = "white", label.size = 0.3) +
+  labs(x = sprintf("Axis 1 (%s%% of variation)", pvar$pct[1]),
+       y = sprintf("Axis 2 (%s%% of variation)", pvar$pct[2]),
+       caption = "PCA of six WorldClim 2.1 predictors, calibrated on target-group background cells. Densities corrected for environment availability (ecospat).") +
+  coord_cartesian(expand = FALSE) +
+  theme_eb(grid = "none")
+```
+
+Schoener's *D* in climate space is `r f3(D_env)` (Warren's *I* `r f3(I_env)`). The black bear density covers most of the conditions available. The Sasquatch density is narrower and lies within part of the bear's.
+
+## Are the niches the same, or just similar?
+
+Two randomization tests, 1,000 runs each, put the observed *D* in context.
+
+- **Equivalency (identity) test:** the species labels are shuffled among all records, keeping the sample sizes. If the two sets of records came from one niche, the observed *D* would fall within these values. The observed value was well below them: `r fp(p_eq)`. The niches are **not equivalent**.
+- **Similarity (background) test:** each species' density is shifted at random within the available conditions. This asks whether the niches are more alike than the shared environment alone would produce. The observed *D* was higher than expected: `r fp(p_sim)`. The niches are **more similar than chance**.
+
+```{r}
+#| label: fig-nulls
+#| fig-cap: "Distributions of Schoener's D from the two randomization tests (1,000 runs each). The black line is the observed D."
+#| fig-alt: "Two histograms. For the equivalency test, simulated D values cluster around 0.83, well above the observed 0.59. For the similarity test, simulated values cluster around 0.18, well below the observed 0.59."
+#| fig-width: 8
+#| fig-height: 3.4
+ggplot(nulls, aes(D)) +
+  geom_histogram(bins = 40, fill = moss, colour = ink, linewidth = 0.2) +
+  geom_vline(xintercept = D_env, colour = ink, linewidth = 1) +
+  facet_wrap(~ test, ncol = 2) +
+  scale_x_continuous(limits = c(0, 1)) +
+  labs(x = "Schoener's D", y = "Randomizations") +
+  theme_eb(grid = "y")
+```
+
+Taken together, Sasquatch reports and black bear records come from overlapping but measurably different climates: the reports cover a narrower set of conditions within the range where black bears are recorded.
+
+## Compared with 2009
+
+| | Lozier et al. (2009) | This project |
+|---|---|---|
+| Region | Washington, Oregon, and California | British Columbia, Washington, and Oregon |
+| Sasquatch records | 551 sightings and sounds, 95 footprints, 1944 to 2005 | 615 Class A and B reports from 1970 onward, one per 5' cell |
+| Black bear records | 141 GBIF specimen records | 2,609 GBIF records, mostly iNaturalist |
+| Predictors | 9 WorldClim bioclimatic variables, 5 arc-minutes | 5 WorldClim bioclimatic variables and elevation, 5 arc-minutes |
+| Background | Not described | Target-group background (wildlife recording) |
+| Overlap measure | Warren's *I* in geographic space | *D* and *I* in geographic and climate space |
+| Identity test | 100 randomizations, geographic space | 1,000 randomizations, climate space |
+| Result | No significant niche differentiation | Niches not equivalent, but more similar than chance |
+
+The difference in the identity test result is most likely a matter of statistical power: with 615 and 2,609 records, small differences between two distributions become detectable, where they were not with smaller samples. The tests also differ in space (geographic vs climate) and in the number of randomizations. None of this changes the broad conclusion of 2009: the places where Sasquatch is reported are places where black bears live.
+
+## What this does and does not show
+
+- The models describe where reports and records were made, not where animals are. Both datasets are shaped by sampling effort, and the bear records come mainly from iNaturalist users.
+- A shared niche is consistent with some reports being of black bears, as Lozier et al. suggested. It does not show what any individual witness saw.
+- The niche difference is a difference in climate, and could equally reflect where Sasquatch reporters and wildlife recorders spend their time.
+
+## References
+
+Broennimann, O. et al. (2012). Measuring ecological niche overlap from occurrence and spatial environmental data. *Global Ecology and Biogeography* 21(4): 481-497. <https://doi.org/10.1111/j.1466-8238.2011.00698.x>
+
+Lozier, J. D., Aniello, P., and Hickerson, M. J. (2009). Predicting the distribution of Sasquatch in western North America: anything goes with ecological niche modelling. *Journal of Biogeography* 36(9): 1623-1627. <https://doi.org/10.1111/j.1365-2699.2009.02152.x>
+
+Warren, D. L., Glor, R. E., and Turelli, M. (2008). Environmental niche equivalency versus conservatism: quantitative approaches to niche evolution. *Evolution* 62(11): 2868-2883.
