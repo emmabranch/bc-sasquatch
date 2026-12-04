@@ -104,4 +104,6 @@ Lozier, J. D., Aniello, P., and Hickerson, M. J. (2009). Predicting the distribu
 
 ## About me
 
-I'm an epidemiologist and PhD candidate in Population and Public Health at UBC. I also run [Source to Sea Data](https://sourcetoseadata.ca/), a small independent data consultancy. This project applies surveillance and modelling methods from epidemiology and ecology to an unusual dataset.
+I'm Emma Branch, an epidemiologist and data analyst in British Columbia, and a PhD candidate in Population and Public Health at the University of British Columbia. I've spent about 10 years working with health research data, including registry analytics, REDCap database design, data governance, and performance measurement. I mostly work in R, SAS, and SQL, and build reports and tools with Quarto, Shiny, leaflet, and Power BI. Lately I've been applying the same habits to environmental and ocean data, mostly because I like maps and fish.
+
+[More projects](https://github.com/emmabranch) · [LinkedIn](https://www.linkedin.com/in/embranch/) · emma.branch@gmail.com
