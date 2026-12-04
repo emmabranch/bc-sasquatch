@@ -53,6 +53,6 @@
     "href": "map.html#how-to-read-this-map",
     "title": "Map",
     "section": "How to read this map",
-    "text": "How to read this map\n\nScores are relative habitat suitability from 0 to 100 (cloglog output of MaxEnt models). They rank places by how closely their climate and terrain match the places where reports were made. They are not probabilities that a Sasquatch is present.\nEach cell is 5 arc-minutes, about 6 km east to west and 9 km north to south in BC.\nReport locations are not shown. Report counts on a coarse grid will be added to this page.\n\nData: Bigfoot Field Researchers Organization (reports); GBIF.org (black bear and mammal records); WorldClim 2.1 (climate and elevation). Basemap: Esri."
+    "text": "How to read this map\n\nScores are relative habitat suitability from 0 to 100 (cloglog output of MaxEnt models). They rank places by how closely their climate and terrain match the places where reports were made. They are not probabilities that a Sasquatch is present.\nEach cell is 5 arc-minutes, about 6 km east to west and 9 km north to south in BC.\nReport locations are not shown. The report-count overlay gives counts per square of 0.5 degrees latitude by 0.75 degrees longitude (about 55 km across in southern BC), for Class A and B reports from 1970 onward that passed the location checks.\n\nData: Bigfoot Field Researchers Organization (reports); GBIF.org (black bear and mammal records); WorldClim 2.1 (climate and elevation). Basemap: Esri."
   }
 ]
