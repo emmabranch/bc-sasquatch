@@ -81,3 +81,32 @@ Decisions made during the analysis, with reasons, for the Methods page.
   58-60 N. Highest values: southern Vancouver Island, the Lower
   Mainland and Fraser Valley, the Sunshine Coast, and a few coastal
   valleys in the northwest.
+
+## Bias-corrected model, target-group background (step 8, 2026-12-03)
+
+- Target group: GBIF human observations of wild mammals (class Mammalia,
+  COL XR key 6224G), study box, 1970 or later. 391,692 records; 323,231
+  after cleaning; 8,750 occupied 5' cells (BC 4,245, OR 2,416, WA 2,089).
+  Most-recorded: mule deer 15%, harbour seal 9%, eastern grey squirrel 7%;
+  6% identified above species level; black bear 4%.
+- Background: all 8,629 target-group cells with environmental data
+  (BC 4,170, OR 2,397, WA 2,062). Fewer than 10,000, so all were used.
+- Baseline refitted with ecospat installed (same background seed):
+  results unchanged; CBI 0.709.
+- Two candidates (H rm 3, H rm 4) failed on block 1 with a maxnet
+  matrix error and have NA results; excluded from selection.
+- Selected: LQ, rm 1. Validation AUC 0.762 (SD 0.131); CBI 0.779;
+  10th-percentile omission 0.131. AUC is lower than the baseline's
+  because it is measured against observed places, not the whole
+  landscape; the two AUCs are not directly comparable. CBI is higher.
+- Agreement with baseline: Spearman rho 0.977 (study area), 0.961 (BC).
+  BC median suitability 0.022 to 0.089; share >= 0.5 from 5.0% to 6.6%.
+  Values rise most in the north (58-60 N: 0.004 to 0.033) but the
+  ranking of places hardly changes.
+- Reporting imbalance not corrected by the target group:
+  share of Sasquatch presences vs share of target-group cells:
+  BC 9.1% vs 48.3% (ratio 0.19); WA 64.1% vs 23.9% (2.68);
+  OR 26.8% vs 27.8% (0.97). Per mammal-observation cell, Sasquatch
+  reports are about 14 times more common in WA than in BC. Likely
+  differences in reporting to BFRO by jurisdiction (cause not
+  established; (verify) before stating any reason).
