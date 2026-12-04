@@ -32,7 +32,7 @@
     "href": "index.html#key-findings",
     "title": "Where would Sasquatch live? A species distribution model for British Columbia.",
     "section": "Key findings",
-    "text": "Key findings\nIn progress."
+    "text": "Key findings\n\nWhere the model points. Under both the corrected and uncorrected models, the Lower Mainland is in the top 5% of BC for predicted suitability. See the interactive map.\nCorrecting for observer bias changes the map only a little. The corrected and uncorrected maps are strongly correlated (Spearman ρ = 0.977). Validation AUC drops from 0.88 to 0.76 with the correction. The two AUCs use different background points, so they are not directly comparable, but the drop is consistent with part of the uncorrected model’s apparent accuracy coming from sampling effort (where people look for wildlife).\nReporting rates differ sharply by region. Per 100 grid cells with wildlife records, there are 26.3 reports in Washington, 8.0 in Oregon, and 2.0 in BC (rate ratio WA/BC 12.97, 95% CI 10.33 to 16.28). See Reporting patterns.\nThe model transfers poorly to BC. Trained on Washington and Oregon only, it predicts BC reports with an AUC of 0.60, and its map correlates weakly with the main model (ρ = 0.44).\nThe predicted niche overlaps heavily with black bear. Of 2,475 BC grid cells predicted suitable for Sasquatch, 2,455 are also predicted suitable for black bear. In environmental space, Schoener’s D is 0.59; the niches are not equivalent (p = 0.001) but are more similar than expected by chance (p = 0.039). See Sasquatch or bear?.\n\nFull details are on the Methods page."
   },
   {
     "objectID": "sasquatch-or-bear.html",
@@ -270,7 +270,7 @@
     "href": "about.html#about-the-author",
     "title": "About",
     "section": "About the author",
-    "text": "About the author\nEmma Branch is an epidemiologist and PhD candidate in Population and Public Health at the University of British Columbia. This is a personal project, made with open data. More projects: emmabranch.github.io.\nThis site is not affiliated with or endorsed by the Bigfoot Field Researchers Organization. Report data are used with credit to BFRO; report text and witness details are not reproduced."
+    "text": "About the author\nEmma Branch is an epidemiologist and PhD candidate in Population and Public Health at the University of British Columbia. She also runs Source to Sea Data, a small independent data consultancy. This is a personal project, made with open data. More projects: emmabranch.github.io.\nThis site is not affiliated with or endorsed by the Bigfoot Field Researchers Organization. Report data are used with credit to BFRO; report text and witness details are not reproduced."
   },
   {
     "objectID": "about.html#sources",

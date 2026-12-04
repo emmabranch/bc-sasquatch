@@ -31,7 +31,7 @@ This project was made on the territories of the Coast Salish peoples, including 
 
 ## About the author
 
-Emma Branch is an epidemiologist and PhD candidate in Population and Public Health at the University of British Columbia. This is a personal project, made with open data. More projects: [emmabranch.github.io](https://emmabranch.github.io/).
+Emma Branch is an epidemiologist and PhD candidate in Population and Public Health at the University of British Columbia. She also runs [Source to Sea Data](https://sourcetoseadata.ca/), a small independent data consultancy. This is a personal project, made with open data. More projects: [emmabranch.github.io](https://emmabranch.github.io/).
 
 This site is not affiliated with or endorsed by the Bigfoot Field Researchers Organization. Report data are used with credit to BFRO; report text and witness details are not reproduced.
 
