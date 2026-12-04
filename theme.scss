@@ -1,0 +1,53 @@
+/*-- scss:defaults --*/
+/* Fonts, navbar, headings, links, footer, hero, stat boxes, and buttons come
+   from the shared brand kit (_brand.yml and brand.scss). This file keeps only
+   what is special to this site. */
+
+/*-- scss:rules --*/
+
+/* ---------- Project colours: blaze and moss, Pop hero style ----------
+   main moss #2E6B00 (links, heading bars, charts; white text 6.5:1, on paper 5.6:1)
+   light lime #A8E04A (on ink 12.1:1)
+   pop blaze #FF6A13 (hero background; ink text 6.6:1)
+   A deliberate exception to the kit's 20-degree rule: see the kit README. */
+:root {
+  --eb-accent: #2E6B00;
+  --eb-accent-2: #FF6A13;
+  --eb-accent-light: #A8E04A;
+  --eb-pop: #FF6A13;
+  --eb-hero-glow: rgba(255, 255, 255, 0.18);
+  /* Pop hero style: hero in the bright pop colour, ink text, ink button */
+  --eb-hero-shade: 255, 106, 19;
+  --eb-hero-ink: #111111;
+  --eb-hero-accent: #A8E04A;
+  --eb-hero-btn: #111111;
+  --eb-hero-btn-ink: #A8E04A;
+  --eb-hero-btn-shadow: #111111;
+  --eb-stripe: var(--eb-accent);
+}
+
+/* ---------- Hero accent words ----------
+   Moss on blaze is only 2.3:1, so the accent words sit in an ink tag with
+   lime text (12.1:1) instead of being coloured directly. */
+.hero-full h1 .accent {
+  display: inline;
+  background: #111111;
+  color: #A8E04A;
+  padding: 0.02em 0.25em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  line-height: 1.35;
+}
+/* Ink shadow on the motif badge (lime would be lost on the orange) */
+.hero-motif { box-shadow: 5px 5px 0 #111111; }
+@media (max-width: 700px) { .hero-motif { box-shadow: 3px 3px 0 #111111; } }
+
+/* ---------- Stat boxes: moss, blaze, ink, lime ---------- */
+.stat-box:nth-child(1) { border-top-color: #2E6B00; }
+.stat-box:nth-child(2) { border-top-color: #FF6A13; }
+.stat-box:nth-child(3) { border-top-color: #111111; }
+.stat-box:nth-child(4) { border-top-color: #A8E04A; }
+
+/* ---------- Spacing ---------- */
+h3 { margin-top: 1.8rem; }
+html { scroll-padding-top: 70px; }

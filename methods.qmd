@@ -1,0 +1,6 @@
+---
+title: "Methods"
+subtitle: "Data, model, validation, and limitations"
+---
+
+In progress.

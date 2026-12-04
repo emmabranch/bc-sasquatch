@@ -237,6 +237,13 @@ write_csv(thinned, file.path(out_dir, "occurrences_main_thinned.csv"))
 write_csv(flow,    file.path(out_dir, "occurrences_flow.csv"))
 write_csv(sens_bc20, file.path(out_dir, "occurrences_sens_bc20km_thinned.csv"))
 
+# Report counts for site figures (hero stripes, report curves): every Class A
+# or B report from 1970 onward in BC, WA, or OR, before the precision filter.
+# No coordinates, so this summary is safe to publish.
+s2 |>
+  select(report_id, region, class, year, month) |>
+  write_csv(file.path(out_dir, "reports_class_ab_1970on.csv"))
+
 message("\nInclusion flow:")
 print(flow, width = Inf)
 message("\nMain analysis set by region and class:")

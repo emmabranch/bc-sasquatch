@@ -1,0 +1,51 @@
+[
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "In progress."
+  },
+  {
+    "objectID": "observer-bias.html",
+    "href": "observer-bias.html",
+    "title": "Observer bias",
+    "section": "",
+    "text": "In progress."
+  },
+  {
+    "objectID": "map.html",
+    "href": "map.html",
+    "title": "Map",
+    "section": "",
+    "text": "In progress."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Where would Sasquatch live? A species distribution model for British Columbia.",
+    "section": "",
+    "text": "Personal project by Emma Branch · R · Quarto · open data\n\n\nSasquatch reports, modelled with the same methods used for real species, to show what observer bias and data quality do to a habitat suitability map.\nExplore the map How it was built Code on GitHub\nBackground: one stripe per year, 1970 to 2025, brighter in years with more Class A and B reports in BC, Washington, and Oregon. Data: Bigfoot Field Researchers Organization."
+  },
+  {
+    "objectID": "index.html#key-findings",
+    "href": "index.html#key-findings",
+    "title": "Where would Sasquatch live? A species distribution model for British Columbia.",
+    "section": "Key findings",
+    "text": "Key findings\nIn progress."
+  },
+  {
+    "objectID": "sasquatch-or-bear.html",
+    "href": "sasquatch-or-bear.html",
+    "title": "Sasquatch or bear?",
+    "section": "",
+    "text": "In progress."
+  },
+  {
+    "objectID": "methods.html",
+    "href": "methods.html",
+    "title": "Methods",
+    "section": "",
+    "text": "In progress."
+  }
+]

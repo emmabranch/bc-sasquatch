@@ -1,0 +1,61 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - map.qmd
+    - sasquatch-or-bear.qmd
+    - observer-bias.qmd
+    - methods.qmd
+    - about.qmd
+  resources:
+    - .nojekyll
+    - figures/*.png
+    - images/motif.svg
+    - data/*.csv
+
+website:
+  title: "Where would Sasquatch live?"
+  site-url: https://emmabranch.github.io/bc-sasquatch/
+  repo-url: https://github.com/emmabranch/bc-sasquatch
+  favicon: images/favicon.png
+  description: "A species distribution model for Sasquatch in British Columbia, built with standard methods and open data, and a study of what observer bias does to it."
+  navbar:
+    logo: images/motif.svg
+    logo-alt: ""
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: map.qmd
+        text: Map
+      - href: sasquatch-or-bear.qmd
+        text: Sasquatch or bear?
+      - href: observer-bias.qmd
+        text: Observer bias
+      - href: methods.qmd
+        text: Methods
+      - href: about.qmd
+        text: About
+    right:
+      - icon: github
+        href: https://github.com/emmabranch/bc-sasquatch
+        aria-label: Code on GitHub
+  page-footer:
+    center: "Personal project by Emma Branch. Not affiliated with or endorsed by the Bigfoot Field Researchers Organization (BFRO)."
+
+format:
+  html:
+    theme: [flatly, brand, brand.scss, theme.scss]
+    include-after-body: footer.html
+    toc: false
+
+knitr:
+  opts_chunk:
+    dev: "ragg_png"
+    fig.retina: 3
+
+execute:
+  echo: false
+  freeze: auto
+  warning: false
+  message: false

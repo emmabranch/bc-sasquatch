@@ -1,0 +1,57 @@
+---
+pagetitle: "Where would Sasquatch live?"
+page-layout: article
+toc: false
+---
+
+::::: {.hero-full .column-screen style="background-image: url('figures/banner_stripes.png');"}
+
+```{=html}
+<img class="hero-motif" src="images/motif.svg" alt="">
+```
+
+:::: {.hero-inner}
+
+[Personal project by Emma Branch · R · Quarto · open data]{.eyebrow}
+
+# Where would Sasquatch live? [A species distribution model for British Columbia.]{.accent}
+
+Sasquatch reports, modelled with the same methods used for real species, to show what observer bias and data quality do to a habitat suitability map.
+
+[Explore the map](map.qmd){.btn .btn-accent} [How it was built](methods.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/bc-sasquatch){.btn .btn-ghost}
+
+[Background: one stripe per year, 1970 to 2025, brighter in years with more Class A and B reports in BC, Washington, and Oregon. Data: Bigfoot Field Researchers Organization.]{.hero-note}
+
+::::
+
+:::::
+
+<!-- Numbers from notes/decisions.md (steps 4, 8, and 10). Replace with values
+     read from data/ once the summary files are published. -->
+
+:::: {.stat-row .lift}
+::: {.stat-box}
+[828]{.num}
+
+[Class A and B reports in BC, Washington, and Oregon, 1970 to 2025]{.lab}
+:::
+::: {.stat-box}
+[617]{.num}
+
+[reports used in the model after location and duplicate checks]{.lab}
+:::
+::: {.stat-box}
+[14×]{.num}
+
+[more reports per wildlife-observation cell in Washington than in BC]{.lab}
+:::
+::: {.stat-box}
+[0.59]{.num}
+
+[niche overlap with the American black bear (Schoener's D)]{.lab}
+:::
+::::
+
+## Key findings
+
+In progress.
