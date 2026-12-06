@@ -25,6 +25,8 @@ website:
   favicon: images/favicon.png
   description: "A species distribution model for Sasquatch in British Columbia, built with standard methods and open data, and a study of what observer bias does to it."
   navbar:
+    # Collapse to the menu button below 1,400 px so the title is never cut off
+    collapse-below: xxl
     logo: images/motif.svg
     logo-alt: ""
     left:
