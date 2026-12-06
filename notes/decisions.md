@@ -250,3 +250,42 @@ Niche overlap, Sasquatch (main model) vs black bear:
   borderline rather than statistically significant at 0.05.
 - Licence note: the target-group background is also CC BY-NC, so this
   check does not change the outputs' licence.
+
+## Land cover sensitivity analysis D (steps 19 and 20, 2026-12-06)
+
+- Source: ESA WorldCover 10 m 2021 v200 (CC BY 4.0), 45 tiles read at the
+  built-in overview of about 150 m (R/19_landcover_worldcover.R). Two
+  predictors per 5' cell: tree (share of land that is tree cover) and
+  built (share of land that is built-up); water and no-data excluded from
+  the denominator. 27,500 of 27,501 study-area cells have values.
+  Built-up is 0 in 89% of cells.
+- Rescreening of all 8 predictors (R/20_landcover_sensitivity.R): land
+  cover |r| with any other predictor <= 0.31; all VIF < 10 (tree 1.30,
+  built 1.08; climate VIFs almost unchanged). Both kept.
+- Same presences (615) and background (8,629) as the main model.
+- Selected by the usual rule (lowest OR10, then highest AUC): L rm 4,
+  7 coefficients. Validation AUC 0.729; CBI 0.459; OR10 0.132.
+  Spearman rho with main BC map 0.624; BC median 0.201; >= 0.5 5.7%.
+- The OR10 values of the candidates differ by only a few hundredths
+  (0.132 for L rm 4 vs 0.139 for LQ rm 0.5), so the rule switched to a
+  much simpler model with a much lower CBI. Like-for-like with the main
+  model's feature classes:
+  - LQ rm 1 (main settings): AUC 0.763, CBI 0.800, OR10 0.149;
+    rho with main BC map 0.939; BC median 0.068; >= 0.5 6.0%.
+  - LQ rm 0.5: AUC 0.773, CBI 0.779, OR10 0.139; rho 0.939; BC median
+    0.053; >= 0.5 5.6%.
+  (Main model: AUC 0.762, CBI 0.779, OR10 0.131, BC median 0.089,
+  >= 0.5 6.6%.)
+- Tree cover has a positive linear and negative quadratic term (suitability
+  rises with tree cover, then levels off or falls at the highest shares;
+  exact peak not calculated (verify)). Built-up has a small positive
+  coefficient. In the selected L model, mean BC suitability is 0.115 with
+  tree at its 10th percentile vs 0.281 at its 90th; 0.230 with no built-up
+  land vs 0.253 at the 99th percentile.
+- Reading: with comparable settings, adding land cover changes the BC map
+  little (rho 0.939) and does not improve discrimination much. The bigger
+  lesson is that the model selection rule is sensitive: small changes in
+  the predictors can flip the chosen model's complexity and change the map
+  (rho 0.624). Worth a sentence in the limitations.
+- Caveat: WorldCover is a 2021 snapshot; reports span 1970 to 2025 and
+  climate is 1970-2000. Main model unchanged.
