@@ -193,3 +193,60 @@ Niche overlap, Sasquatch (main model) vs black bear:
 - WorldClim terms: no redistribution without permission. Removed the six
   climate and elevation fields from grid.json (and from 13_map_data.R) and the
   climate sentence from the map readout. Maps made from the data stay.
+
+## Extrapolation check, MESS (step 17, 2026-12-05)
+
+- Script: R/17_mess_extrapolation.R (predicts::mess). Reference = the cells
+  each model was calibrated on (presences plus target-group background).
+  Calculated on the same 20,227 BC cells as the BC prediction maps.
+- WA and OR reference (analysis C; 5,018 reference cells):
+  - 71.3% of BC cells have MESS < 0 (outside the WA and OR range for at
+    least one predictor); 53.4% have MESS < -10.
+  - Most dissimilar variable in those cells: bio6 (min temperature of
+    coldest month) 82.8%, bio18 11.0%, bio15 6.1%, bio10 0.2%. In plain
+    terms, most of BC has colder winters than anywhere in WA and OR.
+  - Of the 4,026 BC cells that model C rates suitable (>= 0.5), only
+    18.2% are extrapolated. Mean suitability is 0.130 where MESS < 0 and
+    0.542 where MESS >= 0.
+- All-region reference (main model; 9,244 reference cells): 0.7% of BC
+  cells have MESS < 0, and none of the 1,332 cells rated suitable.
+- Reading: most of model C's high suitability in BC (81.8% of suitable
+  cells) is within the climate range it was trained on, not an
+  extrapolation artefact. Which areas the extrapolated 18.2% fall in is
+  not yet mapped (verify before describing). This supports the step 9
+  reading that BC reports do not follow climate in the way WA and OR
+  reports do. The main model barely extrapolates in BC.
+- MESS rasters are WorldClim-derived and stay in data-interim/ (not
+  published); only these summary numbers may go on the site.
+
+## Bear sensitivity check, CC0 and CC BY records only (step 18, 2026-12-05)
+
+- Script: R/18_bear_open_licence.R. Records filtered to CC0 and CC BY
+  before thinning (so open records are kept in cells where the main set
+  chose a CC BY-NC one): 763 cells (BC 571, WA 108, OR 84; CC0 340,
+  CC BY 423); 761 with climate data. The 458 noted in step 6 was the
+  count after thinning, before this change of order.
+- Model: L rm 4 (5 coefficients; main bear model LQH rm 4, 26). Validation
+  AUC 0.620 (main 0.670); CBI 0.413 (0.613); OR10 0.068 (0.044).
+  BC median 0.644 (0.656); BC share >= 0.5 96.5% (96.1%).
+- Agreement with main bear map in BC: Spearman rho 0.244. The ranking of
+  places within BC differs a lot, but both models rate almost all of BC
+  as suitable, so the difference is in fine ranking within a broad
+  "suitable" area. The simpler model and fewer WA and OR records (192 vs
+  926) are likely reasons (verify if this is described).
+- Overlap with main Sasquatch model (main bear values in brackets):
+  - Geographic D 0.562 (0.554), I 0.851 (0.849), study area;
+    D 0.581 (0.598), I 0.857 (0.867), BC.
+  - Environmental D 0.554 (0.589), I 0.779 (0.813).
+  - Equivalency p 0.001 (0.001); similarity p 0.052 (0.039).
+  - BC cells suitable for Sasquatch also suitable for bear (10th-percentile
+    thresholds, counted over the 20,227 BC prediction cells): 2,498 of
+    2,511 for open-licence bears vs 2,491 of 2,511 for the main bear model.
+    (The site's 2,455 of 2,475 uses the 13_map_data.R region grid, which
+    gives a slightly different cell set; same method otherwise.)
+- Reading: the overlap results do not depend on the CC BY-NC bear records.
+  Niches are again not equivalent; the similarity test is just above 0.05
+  (0.052), so with open records only, "more similar than chance" is
+  borderline rather than statistically significant at 0.05.
+- Licence note: the target-group background is also CC BY-NC, so this
+  check does not change the outputs' licence.
