@@ -84,8 +84,13 @@ Each analysis changes one element of the main model.
 | A. Class A reports only | 285 (23) | LQ, 2 | 0.734 | 0.522 | 6.4% | 0.965 |
 | B. BC uncertainty up to 20 km | 636 (77) | LQ, 1 | 0.758 | 0.768 | 7.1% | 0.998 |
 | C. Trained on Washington and Oregon only | 559 (0) | LQH, 0.5 | 0.732 | 0.635 | 19.9% | 0.440 |
+| D. Land cover added | 615 (56) | L, 4 | 0.729 | 0.459 | 5.7% | 0.624 |
 
-The British Columbia map was robust to report class (A) and to the precision rule (B). Model C, trained without BC data, transferred poorly to BC: evaluated on the 56 BC presences against BC target-group cells, it had an AUC of 0.595 and a CBI of 0.49, and 30.4% of BC presences fell below its 10th-percentile training threshold (0.10 expected). It rated much of the BC coast and the Columbia and Kootenay valleys as suitable, while BC reports are concentrated in the south. Model C is also the most complex (56 coefficients) and may extrapolate beyond its training conditions; an extrapolation analysis was not done.
+The British Columbia map was robust to report class (A) and to the precision rule (B). Model C, trained without BC data, transferred poorly to BC: evaluated on the 56 BC presences against BC target-group cells, it had an AUC of 0.595 and a CBI of 0.49, and 30.4% of BC presences fell below its 10th-percentile training threshold (0.10 expected). It rated much of the BC coast and the Columbia and Kootenay valleys as suitable, while BC reports are concentrated in the south. Model C is also the most complex (56 coefficients).
+
+**Extrapolation check for model C.** A multivariate environmental similarity surface (MESS; Elith et al. 2010) compared each BC cell with the cells model C was calibrated on (Washington and Oregon presences and target-group background). 71.3% of BC cells lie outside that range for at least one predictor, mostly because winters in BC are colder (minimum temperature of the coldest month was the most dissimilar variable in 82.8% of those cells). However, only 18.2% of the BC cells that model C rates suitable (≥ 0.5) are extrapolated. Its poor transfer to BC is therefore mostly not an extrapolation artefact: the BC reports do not follow climate in the way that Washington and Oregon reports do. With the main model's calibration data, 0.7% of BC cells are extrapolated, and none of the cells rated suitable.
+
+**D. Land cover.** Two predictors were added from ESA WorldCover 2021 (Zanaga et al. 2022): the share of land in each grid cell with tree cover and the share that is built-up, read at about 150 m and summarized to the 5′ grid. Both passed the same screening (|*r*| ≤ 0.31 with every other predictor; all VIF < 10). The selection rule chose a much simpler model than the main one (linear features only), with a lower CBI and a less similar BC map (table). The candidates' omission rates differed by only a few hundredths (0.132 for the selected model, 0.139 for the best linear and quadratic model), so this reflects the selection rule more than the land cover layers. With the main model's settings (linear and quadratic, regularization 1), adding land cover gave a validation AUC of 0.763, a CBI of 0.800, and a BC map closely similar to the main one (Spearman ρ = 0.939; 6.0% of BC cells ≥ 0.5). Suitability rose with tree cover over most of its range; built-up land had a small positive effect.
 
 ## Niche overlap
 
@@ -97,6 +102,8 @@ Overlap between the main Sasquatch model and the black bear model was measured i
 
 Results are on the [Sasquatch or bear?](sasquatch-or-bear.qmd) page.
 
+**Bear records by licence.** Most bear records are licensed CC BY-NC. As a check, the bear model and overlap measures were repeated with CC0 and CC BY records only (filtered before thinning; 761 cells with climate data, 571 in BC). Overlap was similar: environmental *D* = 0.554 (main analysis 0.589), and geographic *D* = 0.581 in BC (0.598). The niches were again not equivalent (*p* = 0.001). The similarity test gave *p* = 0.052 (main analysis 0.039), so with these records the result is just short of statistical significance at the 0.05 level. In BC, 2,498 of 2,511 cells rated suitable for Sasquatch were also rated suitable for the bear, compared with 2,491 for the main bear model (counted over the BC prediction grid, which differs slightly from the map grid used on the Sasquatch or bear? page). The two bear maps ranked places within BC differently (Spearman ρ = 0.244), although both rated about 96% of BC as suitable.
+
 ## Reporting rates
 
 Reports were treated as passive surveillance data. Reporting rates by region were calculated as Class A and B reports from 1970 to 2025 per 100 grid cells with wildlife records, and per 10,000 wildlife records. Rate ratios compared with British Columbia have 95% Wald confidence intervals on the log scale, with standard error √(1/*a* + 1/*b*) for report counts *a* and *b* and the denominators treated as fixed. Results are on the [Observer bias](observer-bias.qmd) page.
@@ -107,13 +114,14 @@ Reports were treated as passive surveillance data. Reporting rates by region wer
 - **Reporting propensity.** The target-group background addresses spatial variation in sampling effort, not differences in whether people report to BFRO. The reporting rate in Washington was 13 times that in British Columbia, so the training data are dominated by Washington and Oregon.
 - **Positional uncertainty.** Many BC reports are located to within several kilometres only, and 30 of 86 eligible BC reports were excluded by the 10 km rule (sensitivity analysis B).
 - **Bias in the comparison species.** Black bear records come mainly from iNaturalist and carry their own sampling biases. Using the same background for both species makes the comparison consistent, not unbiased.
-- **Predictors.** Climate and elevation only. Land cover, roads, and human population were not included as predictors, so the models cannot distinguish habitat from access.
+- **Predictors.** The main model uses climate and elevation only. Land cover was tested as a sensitivity analysis (D) and changed the BC map little with comparable settings. Roads and human population were not included, so the models cannot fully distinguish habitat from access.
+- **Model selection.** The selection rule depends on small differences in omission rates between candidate models. In sensitivity analysis D, adding two predictors switched the selected model from linear and quadratic to linear features only, which changed the BC map more (Spearman ρ = 0.624) than the predictors themselves did (ρ = 0.939 with the main settings).
 - **Statistical power.** With 615 and 2,609 records, the equivalency test can detect small differences between niches.
-- **Temporal mismatch.** Reports span 1970 to 2026; the climate baseline is 1970 to 2000.
+- **Temporal mismatch.** Reports span 1970 to 2026; the climate baseline is 1970 to 2000, and the land cover in sensitivity analysis D is from 2021.
 
 ## Software
 
-R 4.6, with terra, sf, dplyr, ENMeval 2.0.6, maxnet 0.1.4, ecospat 4.1.4, rgbif 3.9.0, and rnaturalearth. Site built with Quarto; interactive map with Leaflet 1.9.4; place search by OpenStreetMap Nominatim.
+R 4.6, with terra, sf, dplyr, ENMeval 2.0.6, maxnet 0.1.4, ecospat 4.1.4, predicts 0.2.2, rgbif 3.9.0, and rnaturalearth. Site built with Quarto; interactive map with Leaflet 1.9.4; place search by OpenStreetMap Nominatim.
 
 ## Data sources
 
@@ -121,11 +129,14 @@ R 4.6, with terra, sf, dplyr, ENMeval 2.0.6, maxnet 0.1.4, ecospat 4.1.4, rgbif 
 - GBIF.org (2026a). GBIF Occurrence Download (American black bear), 3 December 2026. <https://doi.org/10.15468/dl.8b6be6>
 - GBIF.org (2026b). GBIF Occurrence Download (Mammalia), 3 December 2026. <https://doi.org/10.15468/dl.248szf>
 - WorldClim 2.1, 5 arc-minutes (Fick and Hijmans 2017).
+- ESA WorldCover 10 m 2021 v200 (Zanaga et al. 2022), CC BY 4.0. © ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Used in sensitivity analysis D only.
 - Natural Earth, 1:10m admin 1 boundaries (public domain).
 
 ## References
 
 Broennimann, O. et al. (2012). Measuring ecological niche overlap from occurrence and spatial environmental data. *Global Ecology and Biogeography* 21(4): 481-497. <https://doi.org/10.1111/j.1466-8238.2011.00698.x>
+
+Elith, J., Kearney, M., and Phillips, S. (2010). The art of modelling range-shifting species. *Methods in Ecology and Evolution* 1(4): 330-342. <https://doi.org/10.1111/j.2041-210X.2010.00036.x>
 
 Fick, S. E. and Hijmans, R. J. (2017). WorldClim 2: new 1-km spatial resolution climate surfaces for global land areas. *International Journal of Climatology* 37(12): 4302-4315.
 
@@ -142,3 +153,5 @@ Phillips, S. J., Anderson, R. P., Dudík, M., Schapire, R. E., and Blair, M. E. 
 Radosavljevic, A. and Anderson, R. P. (2014). Making better Maxent models of species distributions: complexity, overfitting and evaluation. *Journal of Biogeography* 41(4): 629-643. <https://doi.org/10.1111/jbi.12227>
 
 Warren, D. L., Glor, R. E., and Turelli, M. (2008). Environmental niche equivalency versus conservatism: quantitative approaches to niche evolution. *Evolution* 62(11): 2868-2883.
+
+Zanaga, D. et al. (2022). ESA WorldCover 10 m 2021 v200. Zenodo. <https://doi.org/10.5281/zenodo.7254221>
