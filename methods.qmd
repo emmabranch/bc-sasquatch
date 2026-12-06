@@ -129,7 +129,7 @@ R 4.6, with terra, sf, dplyr, ENMeval 2.0.6, maxnet 0.1.4, ecospat 4.1.4, predic
 - GBIF.org (2026a). GBIF Occurrence Download (American black bear), 3 December 2026. <https://doi.org/10.15468/dl.8b6be6>
 - GBIF.org (2026b). GBIF Occurrence Download (Mammalia), 3 December 2026. <https://doi.org/10.15468/dl.248szf>
 - WorldClim 2.1, 5 arc-minutes (Fick and Hijmans 2017).
-- ESA WorldCover 10 m 2021 v200 (Zanaga et al. 2022), CC BY 4.0. © ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Used in sensitivity analysis D only.
+- ESA WorldCover 10 m 2021 v200 (Zanaga et al. 2022), CC BY 4.0. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Used in sensitivity analysis D only.
 - Natural Earth, 1:10m admin 1 boundaries (public domain).
 
 ## References

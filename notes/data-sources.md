@@ -114,10 +114,12 @@ marked (verify).
   - Licence: CC BY 4.0 (worldcover2021.esa.int/download; AWS Open Data
     registry). Attribution for published maps: "(c) ESA WorldCover project
     2021 / Contains modified Copernicus Sentinel data (2021) processed by
-    ESA WorldCover consortium" (verify exact wording on the download page
-    before publishing).
+    ESA WorldCover consortium" (checked 2026-12-06 on
+    esa-worldcover.org/en/data-access).
   - Citation: Zanaga, D. et al. (2022). ESA WorldCover 10 m 2021 v200.
-    Zenodo. doi:10.5281/zenodo.7254221 (verify author list).
+    Zenodo. doi:10.5281/zenodo.7254221 (checked 2026-12-06 against the
+    Zenodo record: Zanaga first of 16 authors, published 2022-10-28,
+    CC BY 4.0).
   - Access (R/19_landcover_worldcover.R, 2026-12-06): 45 tiles read from
     the public S3 bucket at the built-in 2,250 x 2,250 overview (about
     150 m), 21 MB saved in data-raw/worldcover/ (not in Git).

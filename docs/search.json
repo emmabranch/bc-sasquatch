@@ -270,7 +270,7 @@
     "href": "methods.html#data-sources",
     "title": "Methods",
     "section": "Data sources",
-    "text": "Data sources\n\nBigfoot Field Researchers Organization. Geographic database and Google Earth file of geocoded reports. https://www.bfro.net/ (retrieved 3 December 2026).\nGBIF.org (2026a). GBIF Occurrence Download (American black bear), 3 December 2026. https://doi.org/10.15468/dl.8b6be6\nGBIF.org (2026b). GBIF Occurrence Download (Mammalia), 3 December 2026. https://doi.org/10.15468/dl.248szf\nWorldClim 2.1, 5 arc-minutes (Fick and Hijmans 2017).\nESA WorldCover 10 m 2021 v200 (Zanaga et al. 2022), CC BY 4.0. © ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Used in sensitivity analysis D only.\nNatural Earth, 1:10m admin 1 boundaries (public domain)."
+    "text": "Data sources\n\nBigfoot Field Researchers Organization. Geographic database and Google Earth file of geocoded reports. https://www.bfro.net/ (retrieved 3 December 2026).\nGBIF.org (2026a). GBIF Occurrence Download (American black bear), 3 December 2026. https://doi.org/10.15468/dl.8b6be6\nGBIF.org (2026b). GBIF Occurrence Download (Mammalia), 3 December 2026. https://doi.org/10.15468/dl.248szf\nWorldClim 2.1, 5 arc-minutes (Fick and Hijmans 2017).\nESA WorldCover 10 m 2021 v200 (Zanaga et al. 2022), CC BY 4.0. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Used in sensitivity analysis D only.\nNatural Earth, 1:10m admin 1 boundaries (public domain)."
   },
   {
     "objectID": "methods.html#references",
