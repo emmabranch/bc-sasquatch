@@ -7,6 +7,7 @@ project:
     - sasquatch-or-bear.qmd
     - observer-bias.qmd
     - methods.qmd
+    - resources.qmd
     - about.qmd
   resources:
     - .nojekyll
@@ -35,6 +36,8 @@ website:
         text: Sasquatch or bear?
       - href: observer-bias.qmd
         text: Observer bias
+      - href: resources.qmd
+        text: Resources
       - href: methods.qmd
         text: Methods
       - href: about.qmd

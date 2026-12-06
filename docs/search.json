@@ -42,132 +42,6 @@
     "text": "Sources\n\nLozier, J. D., Aniello, P., and Hickerson, M. J. (2009). Predicting the distribution of Sasquatch in western North America: anything goes with ecological niche modelling. Journal of Biogeography 36(9): 1623-1627. https://doi.org/10.1111/j.1365-2699.2009.02152.x\nSts’ailes. We are Sts’ailes. https://stsailes.com/we-are-stsailes\nSasquatch Crossing Eco Lodge (Sts’ailes). History. https://sasquatchcrossing.ca/history\nThe Canadian Encyclopedia. Sasquatch. https://thecanadianencyclopedia.ca/en/article/sasquatch\nBurns, J. W. (1929). Introducing B.C.’s hairy giants. Maclean’s, 1 April 1929."
   },
   {
-    "objectID": "observer-bias.html",
-    "href": "observer-bias.html",
-    "title": "Observer bias",
-    "section": "",
-    "text": "Species distribution models assume that occurrence records reflect where a species lives. In practice they also reflect sampling effort (where people look) and reporting propensity (whether people who see something report it). Sasquatch reports are a clear case: the records are collected by a volunteer organization, from people who chose to submit them. This page treats the reports as a passive surveillance system and asks how much of their spatial and temporal pattern follows sampling effort."
-  },
-  {
-    "objectID": "observer-bias.html#a-passive-surveillance-system",
-    "href": "observer-bias.html#a-passive-surveillance-system",
-    "title": "Observer bias",
-    "section": "A passive surveillance system",
-    "text": "A passive surveillance system\nThe Bigfoot Field Researchers Organization (BFRO) grades each report by how likely it is to be a misinterpretation, not by how credible the witness is (BFRO classification). The grades can be compared with how public health surveillance grades cases by certainty.\n\n\n\n\n\n\n\n\n\nBFRO class\nBFRO’s criteria (paraphrased)\nClosest surveillance analogue\nIncluded\n\n\n\n\nA\nA clear sighting where misidentifying another animal can be ruled out with more confidence; also well-documented footprints\nConfirmed case\nYes\n\n\nB\nA distant, poorly lit, or partial sighting, or sounds only\nProbable or possible case\nYes\n\n\nC\nSecond-hand or third-hand accounts, or untraceable sources\nUnverified report (excluded)\nNo\n\n\n\nClasses are as assigned by BFRO. The surveillance terms describe how confident the report is, by analogy with case definitions; “confirmed” refers to the report class, not to evidence that the animal exists.\nAs in most passive surveillance, ascertainment depends on people noticing something, deciding it is worth reporting, and knowing where to report it. Each of those steps can vary between places and over time, which introduces ascertainment bias."
-  },
-  {
-    "objectID": "observer-bias.html#reporting-rates-by-region",
-    "href": "observer-bias.html#reporting-rates-by-region",
-    "title": "Observer bias",
-    "section": "Reporting rates by region",
-    "text": "Reporting rates by region\nTo compare regions, report counts are divided by a measure of sampling effort: the number of 5-minute grid cells (about 6 by 9 km in BC) where people have recorded wild mammals on GBIF, mostly through iNaturalist. This is the same measure the corrected model uses for its background.\n\n\n\n\n\n\n\n\nFigure 1: Class A and B reports from 1970 to 2025 per 100 grid cells with wildlife records.\n\n\n\n\n\nPer cell with wildlife records, Sasquatch reports were 13.0 times as common in Washington as in British Columbia, rate ratio 13.0 (95% CI 10.3 to 16.3), and 3.9 times as common in Oregon, 3.9 (95% CI 3.1 to 5.1). Using the number of wildlife records instead of cells as the denominator gives a Washington to BC rate ratio of 8.3 (95% CI 6.6 to 10.4). Counting only the reports used in the model (one per cell) gives similar results.\n\n\n\n\nTable 1: Reporting rate ratios compared with British Columbia. 95% confidence intervals are Wald intervals on the log scale, with the denominators treated as fixed.\n\n\n\n\n\n\n\n\n\n\n\n\n\nReports counted\nComparison\nDenominator\nRate ratio\n95% CI\n\n\n\n\nAll Class A and B reports, 1970 to 2025\nOR vs BC\nCells with wildlife records\n3.94\n3.06 to 5.08\n\n\nAll Class A and B reports, 1970 to 2025\nWA vs BC\nCells with wildlife records\n12.97\n10.33 to 16.28\n\n\nAll Class A and B reports, 1970 to 2025\nOR vs BC\nWildlife records\n4.01\n3.11 to 5.17\n\n\nAll Class A and B reports, 1970 to 2025\nWA vs BC\nWildlife records\n8.30\n6.61 to 10.41\n\n\nModel presences (one per 5’ cell)\nOR vs BC\nCells with wildlife records\n5.18\n3.82 to 7.01\n\n\nModel presences (one per 5’ cell)\nWA vs BC\nCells with wildlife records\n14.37\n10.86 to 19.01\n\n\nModel presences (one per 5’ cell)\nOR vs BC\nWildlife records\n5.26\n3.89 to 7.13\n\n\nModel presences (one per 5’ cell)\nWA vs BC\nWildlife records\n9.19\n6.95 to 12.16\n\n\n\n\n\n\n\n\nThe climate does not change abruptly at the border, and the suitability maps change gradually across it. The reporting rate changes sharply. The corrected model accounts for spatial variation in sampling effort, but not for differences in reporting propensity. That difference is large enough that the BC map depends on including BC’s own reports: a model trained only on Washington and Oregon reports showed poor transferability to BC (AUC 0.60 on the BC reports; see Methods)."
-  },
-  {
-    "objectID": "observer-bias.html#reports-over-time",
-    "href": "observer-bias.html#reports-over-time",
-    "title": "Observer bias",
-    "section": "Reports over time",
-    "text": "Reports over time\n\n\n\n\n\n\n\n\nFigure 2: Sasquatch reports (top) and GBIF wildlife records (bottom) per year in BC, Washington, and Oregon, 1970 to 2025.\n\n\n\n\n\nReports averaged about 9 a year in 1970 to 1989, 39 a year in 2000 to 2006 (the peak was 2004, with 49), and about 9 a year in 2015 to 2025. Wildlife recording followed a different path: 88% of the GBIF mammal records in the study area date from 2015 onward, rising from 743 in 2010 to 40,788 in 2025. There are more wildlife records than at any time in the record, and fewer Sasquatch reports. Changes in BFRO’s own activity and profile over time may influence the report curve but are not measured here."
-  },
-  {
-    "objectID": "observer-bias.html#seasonality",
-    "href": "observer-bias.html#seasonality",
-    "title": "Observer bias",
-    "section": "Seasonality",
-    "text": "Seasonality\n\n\n\n\n\n\n\n\nFigure 3: Share of reports and of wildlife records in each month.\n\n\n\n\n\nReports are concentrated from July to October, at 13 to 14% of the year’s total in each month. Wildlife recording peaks earlier, from June to August. The largest difference is in October: 13% of reports against 7% of wildlife records. Autumn hunting seasons put people in the backcountry who are unlikely to use wildlife recording apps, which is one possible explanation; it is not tested here. BFRO reports often give only a season or a year, and it is not documented how the map file assigns a month in those cases, so the monthly pattern should be read with care."
-  },
-  {
-    "objectID": "observer-bias.html#what-the-correction-does-and-does-not-fix",
-    "href": "observer-bias.html#what-the-correction-does-and-does-not-fix",
-    "title": "Observer bias",
-    "section": "What the correction does and does not fix",
-    "text": "What the correction does and does not fix\n\nSampling effort (where people look): corrected, as far as wildlife recording reflects it. The corrected model compares reports with places where people record wildlife, not with the whole landscape.\nReporting propensity (who reports, and to whom): not corrected. A report needs a witness who knows of BFRO and decides to submit. The difference between Washington and BC is consistent with large differences at this step.\nMisclassification (what was seen): not addressed by any model. Class A and B describe the conditions of a sighting, not the identity of what was seen."
-  },
-  {
-    "objectID": "map.html#how-to-read-this-map",
-    "href": "map.html#how-to-read-this-map",
-    "title": "Map",
-    "section": "How to read this map",
-    "text": "How to read this map\n\nScores are relative habitat suitability from 0 to 100 (cloglog output of MaxEnt models). They rank places by how closely their climate and terrain match the places where reports were made. They are not probabilities that a Sasquatch is present.\nEach cell is 5 arc-minutes, about 6 km east to west and 9 km north to south in BC.\nReport locations are not shown. The report-count overlay gives counts per square of 0.5 degrees latitude by 0.75 degrees longitude (about 55 km across in southern BC), for Class A and B reports from 1970 onward that passed the location checks."
-  },
-  {
-    "objectID": "map.html#download",
-    "href": "map.html#download",
-    "title": "Map",
-    "section": "Download",
-    "text": "Download\n\n  \n    Corrected suitabilityGeoTIFF, values 0 to 100\n  \n    Uncorrected suitabilityGeoTIFF, values 0 to 100\n  \n    Reports per yearCSV, 1970 to 2025\n  \n    Reports by grid squareCSV, counts only\n  \n    Niche overlap resultsCSV, D, I, and tests\n  \n    Read me and citationsText file\n\nModel outputs and tables are shared under CC BY-NC 4.0, because the corrected model and the reporting-rate tables are built on GBIF records licensed for non-commercial use (CC BY-NC). The black bear map is shown on this page but not offered as a file. Climate and elevation values are not offered or shown, because WorldClim’s terms do not allow redistribution; the data are available from WorldClim.\nData: Bigfoot Field Researchers Organization (reports); GBIF.org (black bear and mammal records); WorldClim 2.1 (climate and elevation). Basemap: Esri."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Where would Sasquatch live? A species distribution model for British Columbia.",
-    "section": "",
-    "text": "Personal project by Emma Branch · R · Quarto · open data\n\n\nSasquatch reports, modelled with the same methods used for real species, to show what observer bias and data quality do to a habitat suitability map.\nExplore the map How it was built Code on GitHub\nBackground: one stripe per year, 1970 to 2025, brighter in years with more Class A and B reports in BC, Washington, and Oregon. Data: Bigfoot Field Researchers Organization."
-  },
-  {
-    "objectID": "index.html#key-findings",
-    "href": "index.html#key-findings",
-    "title": "Where would Sasquatch live? A species distribution model for British Columbia.",
-    "section": "Key findings",
-    "text": "Key findings\n\nWhere the model points. Under both the corrected and uncorrected models, the Lower Mainland is in the top 5% of BC for predicted suitability. See the interactive map.\nCorrecting for observer bias changes the map only a little. The corrected and uncorrected maps are strongly correlated (Spearman ρ = 0.977). Validation AUC drops from 0.88 to 0.76 with the correction. The two AUCs use different background points, so they are not directly comparable, but the drop is consistent with part of the uncorrected model’s apparent accuracy coming from sampling effort (where people look for wildlife).\nReporting rates differ sharply by region. Per 100 grid cells with wildlife records, there are 26.3 reports in Washington, 8.0 in Oregon, and 2.0 in BC (rate ratio WA/BC 12.97, 95% CI 10.33 to 16.28). See Reporting patterns.\nThe model transfers poorly to BC. Trained on Washington and Oregon only, it predicts BC reports with an AUC of 0.60, and its map correlates weakly with the main model (ρ = 0.44).\nThe predicted niche overlaps heavily with black bear. Of 2,475 BC grid cells predicted suitable for Sasquatch, 2,455 are also predicted suitable for black bear. In environmental space, Schoener’s D is 0.59; the niches are not equivalent (p = 0.001) but are more similar than expected by chance (p = 0.039). See Sasquatch or bear?.\n\nFull details are on the Methods page."
-  },
-  {
-    "objectID": "index.html#using-these-findings",
-    "href": "index.html#using-these-findings",
-    "title": "Where would Sasquatch live? A species distribution model for British Columbia.",
-    "section": "Using these findings",
-    "text": "Using these findings\nIn plain language. This project uses a standard ecology method, species distribution modelling, to map where Sasquatch reports are most likely given climate and terrain. It is a worked example of how these models behave with imperfect data. It does not test whether Sasquatch exists.\nWhat it shows\n\nReports are not spread evenly. Even after allowing for how much wildlife recording happens in each region, Washington has about 13 times more reports than BC. Differences in reporting habits, such as awareness of BFRO, are one likely explanation.\nA model can score well on standard accuracy measures and still mostly reflect where people look.\nThe conditions linked to Sasquatch reports are very similar to those where black bears are recorded.\n\nWhat it does not show\n\nThat Sasquatch exists, or does not exist.\nThat any individual report is a bear, or anything else. The overlap is in climate and terrain, not a check of single reports.\nWhere to go looking. The map shows predicted conditions on a coarse grid, not report locations, which are not published.\n\nUsing the material\n\nMaps, figures, and data on this site are free to reuse with credit for non-commercial purposes under CC BY-NC 4.0. See Download for files.\nSuggested credit: Emma Branch, Where would Sasquatch live? (2026), emmabranch.github.io/bc-sasquatch.\nReport data come from the Bigfoot Field Researchers Organization (BFRO), which is not affiliated with this project.\nQuestions: via Source to Sea Data."
-  },
-  {
-    "objectID": "sasquatch-or-bear.html",
-    "href": "sasquatch-or-bear.html",
-    "title": "Sasquatch or bear?",
-    "section": "",
-    "text": "Lozier, Aniello, and Hickerson (2009) modelled BFRO Sasquatch reports from Washington, Oregon, and California, compared the result with a model for the American black bear (Ursus americanus), and found no significant niche differentiation between the two. They suggested that many reports may be of black bears. This page asks the same question for British Columbia, Washington, and Oregon, with current data, a correction for sampling effort, and two ways of measuring overlap.\nBoth models were fitted the same way, with the same six predictors and the same target-group background (places where people record wild mammals). The black bear model uses 2,609 GBIF records, mostly research-grade iNaturalist observations."
-  },
-  {
-    "objectID": "sasquatch-or-bear.html#overlap-on-the-map",
-    "href": "sasquatch-or-bear.html#overlap-on-the-map",
-    "title": "Sasquatch or bear?",
-    "section": "Overlap on the map",
-    "text": "Overlap on the map\nSchoener’s D and Warren’s I compare two suitability maps after each is rescaled to sum to one. Both run from 0 (no overlap) to 1 (identical maps).\n\n\n\nArea\nSchoener’s D\nWarren’s I\n\n\n\n\nBC, Washington, and Oregon\n0.554\n0.849\n\n\nBritish Columbia\n0.598\n0.867\n\n\n\nIn British Columbia, 2,455 of the 2,475 grid cells rated suitable for Sasquatch are also rated suitable for the black bear, using each model’s 10th-percentile training presence threshold. The bear model rates most of the rest of the province as suitable too. The Map page shows this as the “Sasquatch vs bear” layer. The I value for the study area, 0.849, is the same to three decimal places as the value Lozier et al. reported in 2009. This is a coincidence: the data, region, and methods all differ."
-  },
-  {
-    "objectID": "sasquatch-or-bear.html#overlap-in-climate-space",
-    "href": "sasquatch-or-bear.html#overlap-in-climate-space",
-    "title": "Sasquatch or bear?",
-    "section": "Overlap in climate space",
-    "text": "Overlap in climate space\nA map can show overlap simply because two species share a region. The second approach (Broennimann et al. 2012) compares the two niches in environmental space instead. The six predictors are reduced to two axes by principal component analysis, calibrated on the background cells. Axis 1 explains 44.8% of the variation and mainly reflects winter minimum temperature (r = -0.88) and elevation (r = 0.82). Axis 2 explains 33.3% and mainly reflects summer precipitation (r = 0.91) and summer warmth (r = -0.82). Each species’ records are then smoothed into a density on these axes and divided by how common each set of conditions is among the background cells.\n\n\n\n\n\n\n\n\nFigure 1: Sasquatch reports and black bear records in climate space. Filled shapes and lines enclose 50% and 90% of each density; grey shows the conditions available among background cells.\n\n\n\n\n\nSchoener’s D in climate space is 0.589 (Warren’s I 0.813). The black bear density covers most of the conditions available. The Sasquatch density is narrower and lies within part of the bear’s."
-  },
-  {
-    "objectID": "sasquatch-or-bear.html#are-the-niches-the-same-or-just-similar",
-    "href": "sasquatch-or-bear.html#are-the-niches-the-same-or-just-similar",
-    "title": "Sasquatch or bear?",
-    "section": "Are the niches the same, or just similar?",
-    "text": "Are the niches the same, or just similar?\nTwo randomization tests, 1,000 runs each, put the observed D in context.\n\nEquivalency (identity) test: the species labels are shuffled among all records, keeping the sample sizes. If the two sets of records came from one niche, the observed D would fall within these values. The observed value was well below them: p = 0.001 (the smallest value possible with 1,000 randomizations). The niches are not equivalent.\nSimilarity (background) test: each species’ density is shifted at random within the available conditions. This asks whether the niches are more alike than the shared environment alone would produce. The observed D was higher than expected: p = 0.039. The niches are more similar than chance.\n\n\n\n\n\n\n\n\n\nFigure 2: Distributions of Schoener’s D from the two randomization tests (1,000 runs each). The black line is the observed D.\n\n\n\n\n\nTaken together, Sasquatch reports and black bear records come from overlapping but measurably different climates: the reports cover a narrower set of conditions within the range where black bears are recorded."
-  },
-  {
-    "objectID": "sasquatch-or-bear.html#compared-with-2009",
-    "href": "sasquatch-or-bear.html#compared-with-2009",
-    "title": "Sasquatch or bear?",
-    "section": "Compared with 2009",
-    "text": "Compared with 2009\n\n\n\n\n\n\n\n\n\nLozier et al. (2009)\nThis project\n\n\n\n\nRegion\nWashington, Oregon, and California\nBritish Columbia, Washington, and Oregon\n\n\nSasquatch records\n551 sightings and sounds, 95 footprints, 1944 to 2005\n615 Class A and B reports from 1970 onward, one per 5’ cell\n\n\nBlack bear records\n141 GBIF specimen records\n2,609 GBIF records, mostly iNaturalist\n\n\nPredictors\n9 WorldClim bioclimatic variables, 5 arc-minutes\n5 WorldClim bioclimatic variables and elevation, 5 arc-minutes\n\n\nBackground\nNot described\nTarget-group background (wildlife recording)\n\n\nOverlap measure\nWarren’s I in geographic space\nD and I in geographic and climate space\n\n\nIdentity test\n100 randomizations, geographic space\n1,000 randomizations, climate space\n\n\nResult\nNo significant niche differentiation\nNiches not equivalent, but more similar than chance\n\n\n\nThe difference in the identity test result is most likely a matter of statistical power: with 615 and 2,609 records, small differences between two distributions become detectable, where they were not with smaller samples. The tests also differ in space (geographic vs climate) and in the number of randomizations. None of this changes the broad conclusion of 2009: the places where Sasquatch is reported are places where black bears live."
-  },
-  {
-    "objectID": "sasquatch-or-bear.html#what-this-does-and-does-not-show",
-    "href": "sasquatch-or-bear.html#what-this-does-and-does-not-show",
-    "title": "Sasquatch or bear?",
-    "section": "What this does and does not show",
-    "text": "What this does and does not show\n\nThe models describe where reports and records were made, not where animals are. Both datasets are shaped by sampling effort, and the bear records come mainly from iNaturalist users.\nA shared niche is consistent with some reports being of black bears, as Lozier et al. suggested. It does not show what any individual witness saw.\nThe niche difference is a difference in climate, and could equally reflect where Sasquatch reporters and wildlife recorders spend their time."
-  },
-  {
-    "objectID": "sasquatch-or-bear.html#references",
-    "href": "sasquatch-or-bear.html#references",
-    "title": "Sasquatch or bear?",
-    "section": "References",
-    "text": "References\nBroennimann, O. et al. (2012). Measuring ecological niche overlap from occurrence and spatial environmental data. Global Ecology and Biogeography 21(4): 481-497. https://doi.org/10.1111/j.1466-8238.2011.00698.x\nLozier, J. D., Aniello, P., and Hickerson, M. J. (2009). Predicting the distribution of Sasquatch in western North America: anything goes with ecological niche modelling. Journal of Biogeography 36(9): 1623-1627. https://doi.org/10.1111/j.1365-2699.2009.02152.x\nWarren, D. L., Glor, R. E., and Turelli, M. (2008). Environmental niche equivalency versus conservatism: quantitative approaches to niche evolution. Evolution 62(11): 2868-2883."
-  },
-  {
     "objectID": "methods.html",
     "href": "methods.html",
     "title": "Methods",
@@ -278,5 +152,180 @@
     "title": "Methods",
     "section": "References",
     "text": "References\nBroennimann, O. et al. (2012). Measuring ecological niche overlap from occurrence and spatial environmental data. Global Ecology and Biogeography 21(4): 481-497. https://doi.org/10.1111/j.1466-8238.2011.00698.x\nElith, J., Kearney, M., and Phillips, S. (2010). The art of modelling range-shifting species. Methods in Ecology and Evolution 1(4): 330-342. https://doi.org/10.1111/j.2041-210X.2010.00036.x\nFick, S. E. and Hijmans, R. J. (2017). WorldClim 2: new 1-km spatial resolution climate surfaces for global land areas. International Journal of Climatology 37(12): 4302-4315.\nHirzel, A. H., Le Lay, G., Helfer, V., Randin, C., and Guisan, A. (2006). Evaluating the ability of habitat suitability models to predict species presences. Ecological Modelling 199: 142-152. https://doi.org/10.1016/j.ecolmodel.2006.05.017\nKass, J. M. et al. (2021). ENMeval 2.0: redesigned for customizable and reproducible modeling of species’ niches and distributions. Methods in Ecology and Evolution 12(9): 1602-1608. https://doi.org/10.1111/2041-210X.13628\nLozier, J. D., Aniello, P., and Hickerson, M. J. (2009). Predicting the distribution of Sasquatch in western North America: anything goes with ecological niche modelling. Journal of Biogeography 36(9): 1623-1627. https://doi.org/10.1111/j.1365-2699.2009.02152.x\nPhillips, S. J. et al. (2009). Sample selection bias and presence-only distribution models: implications for background and pseudo-absence data. Ecological Applications 19(1): 181-197. https://doi.org/10.1890/07-2153.1\nPhillips, S. J., Anderson, R. P., Dudík, M., Schapire, R. E., and Blair, M. E. (2017). Opening the black box: an open-source release of Maxent. Ecography 40(7): 887-893. https://doi.org/10.1111/ecog.03049\nRadosavljevic, A. and Anderson, R. P. (2014). Making better Maxent models of species distributions: complexity, overfitting and evaluation. Journal of Biogeography 41(4): 629-643. https://doi.org/10.1111/jbi.12227\nWarren, D. L., Glor, R. E., and Turelli, M. (2008). Environmental niche equivalency versus conservatism: quantitative approaches to niche evolution. Evolution 62(11): 2868-2883.\nZanaga, D. et al. (2022). ESA WorldCover 10 m 2021 v200. Zenodo. https://doi.org/10.5281/zenodo.7254221"
+  },
+  {
+    "objectID": "sasquatch-or-bear.html",
+    "href": "sasquatch-or-bear.html",
+    "title": "Sasquatch or bear?",
+    "section": "",
+    "text": "Lozier, Aniello, and Hickerson (2009) modelled BFRO Sasquatch reports from Washington, Oregon, and California, compared the result with a model for the American black bear (Ursus americanus), and found no significant niche differentiation between the two. They suggested that many reports may be of black bears. This page asks the same question for British Columbia, Washington, and Oregon, with current data, a correction for sampling effort, and two ways of measuring overlap.\nBoth models were fitted the same way, with the same six predictors and the same target-group background (places where people record wild mammals). The black bear model uses 2,609 GBIF records, mostly research-grade iNaturalist observations."
+  },
+  {
+    "objectID": "sasquatch-or-bear.html#overlap-on-the-map",
+    "href": "sasquatch-or-bear.html#overlap-on-the-map",
+    "title": "Sasquatch or bear?",
+    "section": "Overlap on the map",
+    "text": "Overlap on the map\nSchoener’s D and Warren’s I compare two suitability maps after each is rescaled to sum to one. Both run from 0 (no overlap) to 1 (identical maps).\n\n\n\nArea\nSchoener’s D\nWarren’s I\n\n\n\n\nBC, Washington, and Oregon\n0.554\n0.849\n\n\nBritish Columbia\n0.598\n0.867\n\n\n\nIn British Columbia, 2,455 of the 2,475 grid cells rated suitable for Sasquatch are also rated suitable for the black bear, using each model’s 10th-percentile training presence threshold. The bear model rates most of the rest of the province as suitable too. The Map page shows this as the “Sasquatch vs bear” layer. The I value for the study area, 0.849, is the same to three decimal places as the value Lozier et al. reported in 2009. This is a coincidence: the data, region, and methods all differ."
+  },
+  {
+    "objectID": "sasquatch-or-bear.html#overlap-in-climate-space",
+    "href": "sasquatch-or-bear.html#overlap-in-climate-space",
+    "title": "Sasquatch or bear?",
+    "section": "Overlap in climate space",
+    "text": "Overlap in climate space\nA map can show overlap simply because two species share a region. The second approach (Broennimann et al. 2012) compares the two niches in environmental space instead. The six predictors are reduced to two axes by principal component analysis, calibrated on the background cells. Axis 1 explains 44.8% of the variation and mainly reflects winter minimum temperature (r = -0.88) and elevation (r = 0.82). Axis 2 explains 33.3% and mainly reflects summer precipitation (r = 0.91) and summer warmth (r = -0.82). Each species’ records are then smoothed into a density on these axes and divided by how common each set of conditions is among the background cells.\n\n\n\n\n\n\n\n\nFigure 1: Sasquatch reports and black bear records in climate space. Filled shapes and lines enclose 50% and 90% of each density; grey shows the conditions available among background cells.\n\n\n\n\n\nSchoener’s D in climate space is 0.589 (Warren’s I 0.813). The black bear density covers most of the conditions available. The Sasquatch density is narrower and lies within part of the bear’s."
+  },
+  {
+    "objectID": "sasquatch-or-bear.html#are-the-niches-the-same-or-just-similar",
+    "href": "sasquatch-or-bear.html#are-the-niches-the-same-or-just-similar",
+    "title": "Sasquatch or bear?",
+    "section": "Are the niches the same, or just similar?",
+    "text": "Are the niches the same, or just similar?\nTwo randomization tests, 1,000 runs each, put the observed D in context.\n\nEquivalency (identity) test: the species labels are shuffled among all records, keeping the sample sizes. If the two sets of records came from one niche, the observed D would fall within these values. The observed value was well below them: p = 0.001 (the smallest value possible with 1,000 randomizations). The niches are not equivalent.\nSimilarity (background) test: each species’ density is shifted at random within the available conditions. This asks whether the niches are more alike than the shared environment alone would produce. The observed D was higher than expected: p = 0.039. The niches are more similar than chance.\n\n\n\n\n\n\n\n\n\nFigure 2: Distributions of Schoener’s D from the two randomization tests (1,000 runs each). The black line is the observed D.\n\n\n\n\n\nTaken together, Sasquatch reports and black bear records come from overlapping but measurably different climates: the reports cover a narrower set of conditions within the range where black bears are recorded."
+  },
+  {
+    "objectID": "sasquatch-or-bear.html#compared-with-2009",
+    "href": "sasquatch-or-bear.html#compared-with-2009",
+    "title": "Sasquatch or bear?",
+    "section": "Compared with 2009",
+    "text": "Compared with 2009\n\n\n\n\n\n\n\n\n\nLozier et al. (2009)\nThis project\n\n\n\n\nRegion\nWashington, Oregon, and California\nBritish Columbia, Washington, and Oregon\n\n\nSasquatch records\n551 sightings and sounds, 95 footprints, 1944 to 2005\n615 Class A and B reports from 1970 onward, one per 5’ cell\n\n\nBlack bear records\n141 GBIF specimen records\n2,609 GBIF records, mostly iNaturalist\n\n\nPredictors\n9 WorldClim bioclimatic variables, 5 arc-minutes\n5 WorldClim bioclimatic variables and elevation, 5 arc-minutes\n\n\nBackground\nNot described\nTarget-group background (wildlife recording)\n\n\nOverlap measure\nWarren’s I in geographic space\nD and I in geographic and climate space\n\n\nIdentity test\n100 randomizations, geographic space\n1,000 randomizations, climate space\n\n\nResult\nNo significant niche differentiation\nNiches not equivalent, but more similar than chance\n\n\n\nThe difference in the identity test result is most likely a matter of statistical power: with 615 and 2,609 records, small differences between two distributions become detectable, where they were not with smaller samples. The tests also differ in space (geographic vs climate) and in the number of randomizations. None of this changes the broad conclusion of 2009: the places where Sasquatch is reported are places where black bears live."
+  },
+  {
+    "objectID": "sasquatch-or-bear.html#what-this-does-and-does-not-show",
+    "href": "sasquatch-or-bear.html#what-this-does-and-does-not-show",
+    "title": "Sasquatch or bear?",
+    "section": "What this does and does not show",
+    "text": "What this does and does not show\n\nThe models describe where reports and records were made, not where animals are. Both datasets are shaped by sampling effort, and the bear records come mainly from iNaturalist users.\nA shared niche is consistent with some reports being of black bears, as Lozier et al. suggested. It does not show what any individual witness saw.\nThe niche difference is a difference in climate, and could equally reflect where Sasquatch reporters and wildlife recorders spend their time."
+  },
+  {
+    "objectID": "sasquatch-or-bear.html#references",
+    "href": "sasquatch-or-bear.html#references",
+    "title": "Sasquatch or bear?",
+    "section": "References",
+    "text": "References\nBroennimann, O. et al. (2012). Measuring ecological niche overlap from occurrence and spatial environmental data. Global Ecology and Biogeography 21(4): 481-497. https://doi.org/10.1111/j.1466-8238.2011.00698.x\nLozier, J. D., Aniello, P., and Hickerson, M. J. (2009). Predicting the distribution of Sasquatch in western North America: anything goes with ecological niche modelling. Journal of Biogeography 36(9): 1623-1627. https://doi.org/10.1111/j.1365-2699.2009.02152.x\nWarren, D. L., Glor, R. E., and Turelli, M. (2008). Environmental niche equivalency versus conservatism: quantitative approaches to niche evolution. Evolution 62(11): 2868-2883."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Where would Sasquatch live? A species distribution model for British Columbia.",
+    "section": "",
+    "text": "Personal project by Emma Branch · R · Quarto · open data\n\n\nSasquatch reports, modelled with the same methods used for real species, to show what observer bias and data quality do to a habitat suitability map.\nExplore the map How it was built Code on GitHub\nBackground: one stripe per year, 1970 to 2025, brighter in years with more Class A and B reports in BC, Washington, and Oregon. Data: Bigfoot Field Researchers Organization."
+  },
+  {
+    "objectID": "index.html#key-findings",
+    "href": "index.html#key-findings",
+    "title": "Where would Sasquatch live? A species distribution model for British Columbia.",
+    "section": "Key findings",
+    "text": "Key findings\n\nWhere the model points. Under both the corrected and uncorrected models, the Lower Mainland is in the top 5% of BC for predicted suitability. See the interactive map.\nCorrecting for observer bias changes the map only a little. The corrected and uncorrected maps are strongly correlated (Spearman ρ = 0.977). Validation AUC drops from 0.88 to 0.76 with the correction. The two AUCs use different background points, so they are not directly comparable, but the drop is consistent with part of the uncorrected model’s apparent accuracy coming from sampling effort (where people look for wildlife).\nReporting rates differ sharply by region. Per 100 grid cells with wildlife records, there are 26.3 reports in Washington, 8.0 in Oregon, and 2.0 in BC (rate ratio WA/BC 12.97, 95% CI 10.33 to 16.28). See Reporting patterns.\nThe model transfers poorly to BC. Trained on Washington and Oregon only, it predicts BC reports with an AUC of 0.60, and its map correlates weakly with the main model (ρ = 0.44).\nThe predicted niche overlaps heavily with black bear. Of 2,475 BC grid cells predicted suitable for Sasquatch, 2,455 are also predicted suitable for black bear. In environmental space, Schoener’s D is 0.59; the niches are not equivalent (p = 0.001) but are more similar than expected by chance (p = 0.039). See Sasquatch or bear?.\n\nFull details are on the Methods page."
+  },
+  {
+    "objectID": "index.html#using-these-findings",
+    "href": "index.html#using-these-findings",
+    "title": "Where would Sasquatch live? A species distribution model for British Columbia.",
+    "section": "Using these findings",
+    "text": "Using these findings\nIn plain language. This project uses a standard ecology method, species distribution modelling, to map where Sasquatch reports are most likely given climate and terrain. It is a worked example of how these models behave with imperfect data. It does not test whether Sasquatch exists.\nWhat it shows\n\nReports are not spread evenly. Even after allowing for how much wildlife recording happens in each region, Washington has about 13 times more reports than BC. Differences in reporting habits, such as awareness of BFRO, are one likely explanation.\nA model can score well on standard accuracy measures and still mostly reflect where people look.\nThe conditions linked to Sasquatch reports are very similar to those where black bears are recorded.\n\nWhat it does not show\n\nThat Sasquatch exists, or does not exist.\nThat any individual report is a bear, or anything else. The overlap is in climate and terrain, not a check of single reports.\nWhere to go looking. The map shows predicted conditions on a coarse grid, not report locations, which are not published.\n\nUsing the material\n\nMaps, figures, and data on this site are free to reuse with credit for non-commercial purposes under CC BY-NC 4.0. See Download for files.\nSuggested credit: Emma Branch, Where would Sasquatch live? (2026), emmabranch.github.io/bc-sasquatch.\nReport data come from the Bigfoot Field Researchers Organization (BFRO), which is not affiliated with this project.\nQuestions: via Source to Sea Data."
+  },
+  {
+    "objectID": "map.html#how-to-read-this-map",
+    "href": "map.html#how-to-read-this-map",
+    "title": "Map",
+    "section": "How to read this map",
+    "text": "How to read this map\n\nScores are relative habitat suitability from 0 to 100 (cloglog output of MaxEnt models). They rank places by how closely their climate and terrain match the places where reports were made. They are not probabilities that a Sasquatch is present.\nEach cell is 5 arc-minutes, about 6 km east to west and 9 km north to south in BC.\nReport locations are not shown. The report-count overlay gives counts per square of 0.5 degrees latitude by 0.75 degrees longitude (about 55 km across in southern BC), for Class A and B reports from 1970 onward that passed the location checks."
+  },
+  {
+    "objectID": "map.html#download",
+    "href": "map.html#download",
+    "title": "Map",
+    "section": "Download",
+    "text": "Download\n\n  \n    Corrected suitabilityGeoTIFF, values 0 to 100\n  \n    Uncorrected suitabilityGeoTIFF, values 0 to 100\n  \n    Reports per yearCSV, 1970 to 2025\n  \n    Reports by grid squareCSV, counts only\n  \n    Niche overlap resultsCSV, D, I, and tests\n  \n    Read me and citationsText file\n\nModel outputs and tables are shared under CC BY-NC 4.0, because the corrected model and the reporting-rate tables are built on GBIF records licensed for non-commercial use (CC BY-NC). The black bear map is shown on this page but not offered as a file. Climate and elevation values are not offered or shown, because WorldClim’s terms do not allow redistribution; the data are available from WorldClim.\nData: Bigfoot Field Researchers Organization (reports); GBIF.org (black bear and mammal records); WorldClim 2.1 (climate and elevation). Basemap: Esri."
+  },
+  {
+    "objectID": "observer-bias.html",
+    "href": "observer-bias.html",
+    "title": "Observer bias",
+    "section": "",
+    "text": "Species distribution models assume that occurrence records reflect where a species lives. In practice they also reflect sampling effort (where people look) and reporting propensity (whether people who see something report it). Sasquatch reports are a clear case: the records are collected by a volunteer organization, from people who chose to submit them. This page treats the reports as a passive surveillance system and asks how much of their spatial and temporal pattern follows sampling effort."
+  },
+  {
+    "objectID": "observer-bias.html#a-passive-surveillance-system",
+    "href": "observer-bias.html#a-passive-surveillance-system",
+    "title": "Observer bias",
+    "section": "A passive surveillance system",
+    "text": "A passive surveillance system\nThe Bigfoot Field Researchers Organization (BFRO) grades each report by how likely it is to be a misinterpretation, not by how credible the witness is (BFRO classification). The grades can be compared with how public health surveillance grades cases by certainty.\n\n\n\n\n\n\n\n\n\nBFRO class\nBFRO’s criteria (paraphrased)\nClosest surveillance analogue\nIncluded\n\n\n\n\nA\nA clear sighting where misidentifying another animal can be ruled out with more confidence; also well-documented footprints\nConfirmed case\nYes\n\n\nB\nA distant, poorly lit, or partial sighting, or sounds only\nProbable or possible case\nYes\n\n\nC\nSecond-hand or third-hand accounts, or untraceable sources\nUnverified report (excluded)\nNo\n\n\n\nClasses are as assigned by BFRO. The surveillance terms describe how confident the report is, by analogy with case definitions; “confirmed” refers to the report class, not to evidence that the animal exists.\nAs in most passive surveillance, ascertainment depends on people noticing something, deciding it is worth reporting, and knowing where to report it. Each of those steps can vary between places and over time, which introduces ascertainment bias."
+  },
+  {
+    "objectID": "observer-bias.html#reporting-rates-by-region",
+    "href": "observer-bias.html#reporting-rates-by-region",
+    "title": "Observer bias",
+    "section": "Reporting rates by region",
+    "text": "Reporting rates by region\nTo compare regions, report counts are divided by a measure of sampling effort: the number of 5-minute grid cells (about 6 by 9 km in BC) where people have recorded wild mammals on GBIF, mostly through iNaturalist. This is the same measure the corrected model uses for its background.\n\n\n\n\n\n\n\n\nFigure 1: Class A and B reports from 1970 to 2025 per 100 grid cells with wildlife records.\n\n\n\n\n\nPer cell with wildlife records, Sasquatch reports were 13.0 times as common in Washington as in British Columbia, rate ratio 13.0 (95% CI 10.3 to 16.3), and 3.9 times as common in Oregon, 3.9 (95% CI 3.1 to 5.1). Using the number of wildlife records instead of cells as the denominator gives a Washington to BC rate ratio of 8.3 (95% CI 6.6 to 10.4). Counting only the reports used in the model (one per cell) gives similar results.\n\n\n\n\nTable 1: Reporting rate ratios compared with British Columbia. 95% confidence intervals are Wald intervals on the log scale, with the denominators treated as fixed.\n\n\n\n\n\n\n\n\n\n\n\n\n\nReports counted\nComparison\nDenominator\nRate ratio\n95% CI\n\n\n\n\nAll Class A and B reports, 1970 to 2025\nOR vs BC\nCells with wildlife records\n3.94\n3.06 to 5.08\n\n\nAll Class A and B reports, 1970 to 2025\nWA vs BC\nCells with wildlife records\n12.97\n10.33 to 16.28\n\n\nAll Class A and B reports, 1970 to 2025\nOR vs BC\nWildlife records\n4.01\n3.11 to 5.17\n\n\nAll Class A and B reports, 1970 to 2025\nWA vs BC\nWildlife records\n8.30\n6.61 to 10.41\n\n\nModel presences (one per 5’ cell)\nOR vs BC\nCells with wildlife records\n5.18\n3.82 to 7.01\n\n\nModel presences (one per 5’ cell)\nWA vs BC\nCells with wildlife records\n14.37\n10.86 to 19.01\n\n\nModel presences (one per 5’ cell)\nOR vs BC\nWildlife records\n5.26\n3.89 to 7.13\n\n\nModel presences (one per 5’ cell)\nWA vs BC\nWildlife records\n9.19\n6.95 to 12.16\n\n\n\n\n\n\n\n\nThe climate does not change abruptly at the border, and the suitability maps change gradually across it. The reporting rate changes sharply. The corrected model accounts for spatial variation in sampling effort, but not for differences in reporting propensity. That difference is large enough that the BC map depends on including BC’s own reports: a model trained only on Washington and Oregon reports showed poor transferability to BC (AUC 0.60 on the BC reports; see Methods)."
+  },
+  {
+    "objectID": "observer-bias.html#reports-over-time",
+    "href": "observer-bias.html#reports-over-time",
+    "title": "Observer bias",
+    "section": "Reports over time",
+    "text": "Reports over time\n\n\n\n\n\n\n\n\nFigure 2: Sasquatch reports (top) and GBIF wildlife records (bottom) per year in BC, Washington, and Oregon, 1970 to 2025.\n\n\n\n\n\nReports averaged about 9 a year in 1970 to 1989, 39 a year in 2000 to 2006 (the peak was 2004, with 49), and about 9 a year in 2015 to 2025. Wildlife recording followed a different path: 88% of the GBIF mammal records in the study area date from 2015 onward, rising from 743 in 2010 to 40,788 in 2025. There are more wildlife records than at any time in the record, and fewer Sasquatch reports. Changes in BFRO’s own activity and profile over time may influence the report curve but are not measured here."
+  },
+  {
+    "objectID": "observer-bias.html#seasonality",
+    "href": "observer-bias.html#seasonality",
+    "title": "Observer bias",
+    "section": "Seasonality",
+    "text": "Seasonality\n\n\n\n\n\n\n\n\nFigure 3: Share of reports and of wildlife records in each month.\n\n\n\n\n\nReports are concentrated from July to October, at 13 to 14% of the year’s total in each month. Wildlife recording peaks earlier, from June to August. The largest difference is in October: 13% of reports against 7% of wildlife records. Autumn hunting seasons put people in the backcountry who are unlikely to use wildlife recording apps, which is one possible explanation; it is not tested here. BFRO reports often give only a season or a year, and it is not documented how the map file assigns a month in those cases, so the monthly pattern should be read with care."
+  },
+  {
+    "objectID": "observer-bias.html#what-the-correction-does-and-does-not-fix",
+    "href": "observer-bias.html#what-the-correction-does-and-does-not-fix",
+    "title": "Observer bias",
+    "section": "What the correction does and does not fix",
+    "text": "What the correction does and does not fix\n\nSampling effort (where people look): corrected, as far as wildlife recording reflects it. The corrected model compares reports with places where people record wildlife, not with the whole landscape.\nReporting propensity (who reports, and to whom): not corrected. A report needs a witness who knows of BFRO and decides to submit. The difference between Washington and BC is consistent with large differences at this step.\nMisclassification (what was seen): not addressed by any model. Class A and B describe the conditions of a sighting, not the identity of what was seen."
+  },
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Resources",
+    "section": "",
+    "text": "Everything on this page comes from the same analysis as the rest of the site: Bigfoot Field Researchers Organization (BFRO) Class A and B reports from British Columbia, Washington, and Oregon, 1970 to 2025. Please quote the period and the source with any figure.\nThis project is a worked example of species distribution modelling with imperfect data. It maps where reports were made and shows how observer bias and data quality shape that map. It does not test whether Sasquatch exists."
+  },
+  {
+    "objectID": "resources.html#key-numbers",
+    "href": "resources.html#key-numbers",
+    "title": "Resources",
+    "section": "Key numbers",
+    "text": "Key numbers\n\n828 reports (Class A and B, 1970 to 2025) were used, 617 of them in the model after location and duplicate checks. Only 56 of the model reports are from British Columbia.\nWashington has about 13 times as many reports as BC, allowing for how much wildlife recording happens in each region: 26.3 reports per 100 grid cells with wildlife records in Washington, 8.0 in Oregon, and 2.0 in BC (rate ratio 12.97, 95% confidence interval 10.33 to 16.28).\nThe Lower Mainland is in the top 5% of BC for predicted suitability, with and without the correction for observer bias. See the Map.\nCorrecting for observer bias changes the map only a little: the corrected and uncorrected maps rank places almost identically (Spearman ρ = 0.977).\nA model trained on Washington and Oregon alone predicts BC reports poorly (AUC 0.60, where 0.5 is no better than chance).\nSasquatch reports and black bear records overlap heavily. Of 2,475 BC grid cells rated suitable for Sasquatch, 2,455 are also rated suitable for the black bear. In climate space, Schoener’s D is 0.59: the two niches are not identical (p = 0.001) but are more similar than expected by chance (p = 0.039). See Sasquatch or bear?."
+  },
+  {
+    "objectID": "resources.html#files",
+    "href": "resources.html#files",
+    "title": "Resources",
+    "section": "Files",
+    "text": "Files\nThe same files offered on the Map page. Charts on the site can be reused under the same terms; please link to the page they come from.\n\nCorrected suitability map (GeoTIFF): main model, values 0 to 100\nUncorrected suitability map (GeoTIFF)\nReports per year, 1970 to 2025 (CSV)\nReports per grid square (CSV): squares of 0.5° latitude by 0.75° longitude (about 55 km), counts only\nNiche overlap with the black bear (CSV)\nREADME with file descriptions and citations\n\nReport locations are not published, to protect witnesses’ privacy. The black bear map is shown on the site but not offered as a file."
+  },
+  {
+    "objectID": "resources.html#terms-in-plain-words",
+    "href": "resources.html#terms-in-plain-words",
+    "title": "Resources",
+    "section": "Terms in plain words",
+    "text": "Terms in plain words\n\nSpecies distribution model\n\nA statistical model that compares the places where a species has been recorded with the conditions available across a region, and maps where conditions are most similar. Widely used in ecology and conservation planning.\n\nSuitability\n\nA score from 0 to 100 (or 0 to 1) that ranks places by how closely their climate and terrain match the places where reports were made. It is not the probability that a Sasquatch is there.\n\nReport class\n\nBFRO’s grading of each report by how likely it is to be a misidentification. Class A is a clear sighting (or well-documented footprints); Class B is a distant, poorly lit, or partial sighting, or sounds only. Only Classes A and B were used; Class C (second-hand accounts) was excluded.\n\nObserver bias\n\nPatterns in the records that come from where people look and who reports, not from where the species lives. Here it was handled by comparing reports with places where people record other wild mammals.\n\nAUC\n\nA measure of how well a model separates places with reports from other places. 0.5 is no better than chance and 1 is perfect. It depends on which places the reports are compared with, so values from different comparisons are not directly comparable.\n\nNiche overlap (Schoener’s D)\n\nHow similar two species’ ranges or climate preferences are, from 0 (no overlap) to 1 (identical).\n\nRate ratio\n\nHow many times higher one rate is than another. A rate ratio of 13 means 13 times as many reports per unit of wildlife recording.\n\nConfidence interval\n\nThe range of values consistent with the data. When a 95% confidence interval for a ratio does not include 1, the difference is statistically significant at the 5% level."
+  },
+  {
+    "objectID": "resources.html#things-to-keep-in-mind",
+    "href": "resources.html#things-to-keep-in-mind",
+    "title": "Resources",
+    "section": "Things to keep in mind",
+    "text": "Things to keep in mind\n\nThe data are reports, not animals. The map shows where reports were made, shaped by climate, terrain, and where people go.\nReporting habits differ by region. Washington’s much higher reporting rate means the model is shaped mostly by Washington and Oregon reports. The reasons for the difference were not studied.\nResults depend on modelling choices. Several sensitivity analyses are on the Methods page. Most change the BC map little; training without BC reports changes it a lot.\nBFRO is not involved. This is an independent project, not affiliated with or endorsed by the BFRO."
+  },
+  {
+    "objectID": "resources.html#reusing-this-material",
+    "href": "resources.html#reusing-this-material",
+    "title": "Resources",
+    "section": "Reusing this material",
+    "text": "Reusing this material\n\nNumbers, charts, and files from this site: free to reuse for non-commercial purposes under CC BY-NC 4.0. Please credit “Emma Branch”. The non-commercial term comes from the GBIF records the models are built on.\nUnderlying data: Sasquatch reports are from the Bigfoot Field Researchers Organization (bfro.net); please credit the BFRO as the source of the reports. Black bear and mammal records are from GBIF.org (doi:10.15468/dl.8b6be6 and doi:10.15468/dl.248szf). Climate data are from WorldClim 2.1 (Fick and Hijmans 2017).\nCode: MIT licence, on GitHub.\n\nSuggested citation: Branch, E. (2026). Where would Sasquatch live? A species distribution model for British Columbia. https://emmabranch.github.io/bc-sasquatch/"
+  },
+  {
+    "objectID": "resources.html#questions-or-specific-numbers",
+    "href": "resources.html#questions-or-specific-numbers",
+    "title": "Resources",
+    "section": "Questions or specific numbers",
+    "text": "Questions or specific numbers\nIf you need a figure for a particular area or period, or want to check how something was calculated, email hello@sourcetoseadata.ca."
   }
 ]
