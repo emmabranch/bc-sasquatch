@@ -12,7 +12,7 @@ toc: false
 
 :::: {.hero-inner}
 
-[Personal project by Emma Branch · R · Quarto · open data]{.eyebrow}
+[Personal project by Emma Branch · R · MaxEnt · Quarto]{.eyebrow}
 
 # Where would Sasquatch live? [A species distribution model for British Columbia.]{.accent}
 
