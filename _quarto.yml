@@ -23,7 +23,7 @@ website:
   site-url: https://emmabranch.github.io/bc-sasquatch/
   repo-url: https://github.com/emmabranch/bc-sasquatch
   favicon: images/favicon.png
-  description: "A species distribution model for Sasquatch in British Columbia, built with standard methods and open data, and a study of what observer bias does to it."
+  description: "A species distribution model for Sasquatch in British Columbia, built with standard methods and publicly available data, and a study of what observer bias does to it."
   navbar:
     # Collapse to the menu button below 1,400 px so the title is never cut off
     collapse-below: xxl
