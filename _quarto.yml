@@ -38,10 +38,10 @@ website:
         text: Sasquatch or bear?
       - href: observer-bias.qmd
         text: Observer bias
-      - href: resources.qmd
-        text: Resources
       - href: methods.qmd
         text: Methods
+      - href: resources.qmd
+        text: Resources
       - href: about.qmd
         text: About
     right:
