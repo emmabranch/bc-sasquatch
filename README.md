@@ -1,5 +1,7 @@
 # Where would Sasquatch live? A species distribution model for British Columbia
 
+[![Monthly build check](https://github.com/emmabranch/bc-sasquatch/actions/workflows/monthly-check.yml/badge.svg)](https://github.com/emmabranch/bc-sasquatch/actions/workflows/monthly-check.yml)
+
 Sasquatch reports from British Columbia, Washington, and Oregon, modelled with the same species distribution modelling (SDM) methods used for real species. The aim is to show what observer bias and data quality do to a habitat suitability map. An update of Lozier, Aniello and Hickerson (2009) for BC.
 
 **Live site:** https://emmabranch.github.io/bc-sasquatch/ · **More projects:** [github.com/emmabranch](https://github.com/emmabranch)

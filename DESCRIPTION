@@ -1,0 +1,20 @@
+Type: Project
+Package: bcsasquatch
+Title: Where would Sasquatch live?
+Version: 1.0.0
+Description: Packages needed to render the site. Used by the monthly build
+    check in .github/workflows/monthly-check.yml. The data pipeline scripts
+    in R/ may need more, and are run by hand.
+License: file LICENSE
+Imports:
+    dplyr,
+    ggplot2,
+    here,
+    knitr,
+    plotly,
+    ragg,
+    readr,
+    rmarkdown,
+    scales,
+    systemfonts,
+    tidyr

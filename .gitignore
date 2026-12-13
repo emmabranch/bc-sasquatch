@@ -22,3 +22,6 @@ _to_delete/
 
 # Keep rendered figures in the published site (docs/ is served by GitHub Pages)
 !docs/*_files/
+
+# Local copy of the monthly build check output
+_check/
